@@ -1,5 +1,14 @@
-# سفارش و پرداخت — عملیات، پایش و خطاها
+# سفارش، پرداخت و حق دسترسی — عملیات و پایش
 
-این سند باید مسئولیت‌ها، ورودی/خروجی، قواعد دامنه، مالکیت داده، خطاها، مجوزها، وابستگی‌ها، رویدادها و معیار پذیرش سفارش و پرداخت را دقیق کند.
+تنظیمات از pydantic-settings و Environment می‌آیند. Secret در Git یا README نیست. هر عملیات مهم correlation_id و شناسه منبع دارد. لاگ structured outcome، error code و duration را ثبت و password/token/داده شخصی غیرضروری را حذف می‌کند.
 
-موارد حل‌نشده در `docs/assumptions.md` ثبت می‌شوند. تصمیم‌های معماری مهم باید ADR داشته باشند.
+Timeout و retry محدود برای خطای transient؛ retry فقط برای عملیات idempotent یا دارای idempotency key. کار طولانی از HTTP جدا شود. Migration با Alembic روی محیط آزمایش بررسی؛ Production نیازمند تأیید انسانی. تغییر مخرب به backup، rollback/forward fix و Expand-and-Contract نیاز دارد.
+
+شاخص‌ها: نرخ عملیات، نرخ خطا، P95، timeout، conflict، سلامت adapter، outbox lag و وضعیت job. Runbook اختلال و بازیابی به‌روز باشد.
+
+## وابستگی‌ها
+- Education برای entitlement دوره
+- Assessments برای حق شرکت آزمون
+- Identity پرداخت‌کننده
+- Audit عملیات مالی
+- Notifications نتیجه پرداخت
