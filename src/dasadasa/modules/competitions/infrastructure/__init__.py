@@ -1,0 +1,1 @@
+"""مسابقه‌ها: Technology-specific adapters.."""

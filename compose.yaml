@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: dasadasa
+      POSTGRES_USER: dasadasa
+      POSTGRES_PASSWORD: dasadasa
+    ports: ["5432:5432"]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dasadasa -d dasadasa"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  minio:
+    image: minio/minio:latest
+    profiles: ["storage"]
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: dasadasa
+      MINIO_ROOT_PASSWORD: change-this-local-secret
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [minio_data:/data]
+  opensearch:
+    image: opensearchproject/opensearch:2
+    profiles: ["search"]
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+    ports: ["9200:9200"]
+    volumes: [opensearch_data:/usr/share/opensearch/data]
+volumes:
+  postgres_data:
+  minio_data:
+  opensearch_data:

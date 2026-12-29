@@ -1,0 +1,1 @@
+"""مسابقه‌ها: SQLAlchemy persistence adapters.."""

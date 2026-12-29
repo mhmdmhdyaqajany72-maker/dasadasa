@@ -1,0 +1,1 @@
+"""مسابقه‌ها bounded context."""

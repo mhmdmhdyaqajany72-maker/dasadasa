@@ -1,0 +1,1 @@
+"""مسابقه‌ها: External system adapters.."""

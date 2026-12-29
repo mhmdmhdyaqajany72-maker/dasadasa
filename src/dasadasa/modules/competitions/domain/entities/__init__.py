@@ -1,0 +1,1 @@
+"""مسابقه‌ها: Entities and aggregates.."""
