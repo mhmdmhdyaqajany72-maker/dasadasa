@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from fastapi.templating import Jinja2Templates
-from jinja2 import select_autoescape
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES_DIRECTORY = PACKAGE_ROOT / "templates"
@@ -16,7 +16,8 @@ def get_templates() -> Jinja2Templates:
     Autoescaping is enabled for HTML-like templates. Presentation routes must
     pass explicit view models and must not expose repositories to templates.
     """
-    return Jinja2Templates(
-        directory=str(TEMPLATES_DIRECTORY),
+    environment = Environment(
+        loader=FileSystemLoader(str(TEMPLATES_DIRECTORY)),
         autoescape=select_autoescape(("html", "htm", "xml")),
     )
+    return Jinja2Templates(env=environment)
