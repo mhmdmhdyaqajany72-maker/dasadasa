@@ -1,0 +1,2 @@
+{% from "shared/macros/forms.html" import search_field %}
+{{ search_field(name, id | default(""), value | default(""), placeholder | default("جست‌وجو"), label | default("جست‌وجو"), help_text | default(""), autocomplete | default("off")) }}

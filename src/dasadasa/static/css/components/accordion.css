@@ -1,0 +1,75 @@
+.dasa-accordion {
+  display: grid;
+  gap: var(--dasa-space-2);
+}
+
+.dasa-accordion__item {
+  overflow: hidden;
+  border: var(--dasa-border-width) solid var(--dasa-color-border);
+  border-radius: var(--dasa-radius-md);
+  background: var(--dasa-color-surface);
+}
+
+.dasa-accordion__summary {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dasa-space-3);
+  padding: var(--dasa-space-3) var(--dasa-space-4);
+  color: var(--dasa-color-text-strong);
+  font-size: var(--dasa-font-size-sm);
+  font-weight: var(--dasa-font-weight-semibold);
+  cursor: pointer;
+  list-style: none;
+}
+
+.dasa-accordion__summary::-webkit-details-marker { display: none; }
+
+.dasa-accordion__summary:focus-visible {
+  outline: 3px solid var(--dasa-color-focus);
+  outline-offset: -3px;
+}
+
+.dasa-accordion__indicator {
+  transition: transform var(--dasa-motion-fast) var(--dasa-ease-standard);
+}
+
+.dasa-accordion__item[open] .dasa-accordion__indicator { transform: rotate(180deg); }
+
+.dasa-accordion__content {
+  padding: var(--dasa-space-4);
+  border-block-start: var(--dasa-border-width) solid var(--dasa-color-border);
+  color: var(--dasa-color-text);
+}
+
+.dasa-accordion__content > :last-child { margin-block-end: 0; }
+
+.dasa-search-field { position: relative; }
+.dasa-search-field__icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--dasa-space-3);
+  display: inline-flex;
+  color: var(--dasa-color-text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.dasa-search-field .dasa-control { padding-inline-start: 2.5rem; }
+
+.dasa-file-input {
+  width: 100%;
+  min-height: var(--dasa-control-height-lg);
+  border: var(--dasa-border-width) dashed var(--dasa-color-border-strong);
+  border-radius: var(--dasa-radius-md);
+  padding: var(--dasa-space-3);
+  background: var(--dasa-color-surface-subtle);
+  color: var(--dasa-color-text);
+  font-size: var(--dasa-font-size-sm);
+}
+.dasa-file-input:focus-visible {
+  outline: 3px solid var(--dasa-color-focus);
+  outline-offset: 2px;
+}
+.dasa-file-input:disabled { cursor: not-allowed; opacity: .6; }
+.dasa-file-input__name { margin: 0; color: var(--dasa-color-text-muted); font-size: var(--dasa-font-size-xs); }

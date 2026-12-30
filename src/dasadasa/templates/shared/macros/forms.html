@@ -143,7 +143,7 @@
     <input class="dasa-control" type="{{ input_type }}" id="{{ field_id }}" name="{{ name }}" value="{{ value }}" placeholder="{{ placeholder }}" {% if error %}aria-invalid="true" aria-describedby="{{ field_id }}-error"{% endif %}>
     {% if suffix %}<span class="dasa-input-group__addon">{{ suffix }}</span>{% endif %}
   </div>
-  {% if help_text %}<p class="dasa-field__help">{{ help_text }}</p>{% endif %}
+  {% if help_text %}<p class="dasa-field__help" id="{{ field_id }}-help">{{ help_text }}</p>{% endif %}
   {% if error %}<p class="dasa-field__error" id="{{ field_id }}-error">{{ error }}</p>{% endif %}
 </div>
 {%- endmacro %}
@@ -159,8 +159,11 @@
 
 {% macro checkbox_group(label, name, options, id="", selected=[], description="", error="", disabled=false) -%}
 {% set group_id = id or name %}
+{% set group_descriptions = [] %}
+{% if description %}{% set _ = group_descriptions.append(group_id ~ "-help") %}{% endif %}
+{% if error %}{% set _ = group_descriptions.append(group_id ~ "-error") %}{% endif %}
 <fieldset class="dasa-choice-group" {% if disabled %}disabled{% endif %}
-          {% if error %}aria-describedby="{{ group_id }}-error"{% elif description %}aria-describedby="{{ group_id }}-help"{% endif %}
+          {% if group_descriptions %}aria-describedby="{{ group_descriptions | join(' ') }}"{% endif %}
           {% if error %}aria-invalid="true"{% endif %}>
   <legend class="dasa-choice-group__legend">{{ label }}</legend>
   {% if description %}<p class="dasa-field__help" id="{{ group_id }}-help">{{ description }}</p>{% endif %}
@@ -192,4 +195,51 @@
   {% if help_text %}<p class="dasa-field__help" id="{{ field_id }}-help">{{ help_text }}</p>{% endif %}
   {% if error %}<p class="dasa-field__error" id="{{ field_id }}-error">{{ error }}</p>{% endif %}
 </div>
+{%- endmacro %}
+
+{% macro search_field(name, id="", value="", placeholder="جست‌وجو", label="جست‌وجو", help_text="", autocomplete="off") -%}
+{% from "shared/macros/icons.html" import icon %}
+{% set field_id = id or name %}
+<div class="dasa-field">
+  <label class="dasa-field__label" for="{{ field_id }}">{{ label }}</label>
+  <div class="dasa-search-field">
+    <span class="dasa-search-field__icon" aria-hidden="true">{{ icon("search") }}</span>
+    <input id="{{ field_id }}" name="{{ name }}" type="search" class="dasa-control"
+           value="{{ value }}" placeholder="{{ placeholder }}" autocomplete="{{ autocomplete }}">
+  </div>
+  {% if help_text %}<p class="dasa-field__help" id="{{ field_id }}-help">{{ help_text }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro file_field(label, name, id="", accept="", help_text="", error="", required=false, disabled=false, multiple=false, max_bytes=none) -%}
+{% set field_id = id or name %}
+{% set descriptions = [] %}
+{% if help_text %}{% set _ = descriptions.append(field_id ~ "-help") %}{% endif %}
+{% if error %}{% set _ = descriptions.append(field_id ~ "-error") %}{% endif %}
+<div class="dasa-field">
+  <label class="dasa-field__label" for="{{ field_id }}">
+    <span>{{ label }}</span>{% if required %}<span class="dasa-field__required" aria-hidden="true">*</span>{% endif %}
+  </label>
+  <input id="{{ field_id }}" name="{{ name }}" type="file" class="dasa-file-input"
+         {% if accept %}accept="{{ accept }}"{% endif %}
+         {% if required %}required aria-required="true"{% endif %}
+         {% if disabled %}disabled{% endif %}
+         {% if multiple %}multiple{% endif %}
+         {% if max_bytes is not none %}data-max-bytes="{{ max_bytes }}"{% endif %}
+         data-file-name-target="#{{ field_id }}-file-name"
+         {% if error %}aria-invalid="true"{% endif %}
+         {% if descriptions %}aria-describedby="{{ descriptions | join(' ') }}{% if not error %} {% endif %}{{ field_id }}-file-name"{% endif %}>
+  <p class="dasa-file-input__name" id="{{ field_id }}-file-name" aria-live="polite">فایلی انتخاب نشده است.</p>
+  {% if help_text %}<p class="dasa-field__help" id="{{ field_id }}-help">{{ help_text }}</p>{% endif %}
+  {% if error %}<p class="dasa-field__error" id="{{ field_id }}-error">{{ error }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro accordion_item(item_id, title, expanded=false) -%}
+<details class="dasa-accordion__item" {% if expanded %}open{% endif %}>
+  <summary class="dasa-accordion__summary">
+    <span>{{ title }}</span><span class="dasa-accordion__indicator" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="dasa-accordion__content">{{ caller() }}</div>
+</details>
 {%- endmacro %}
