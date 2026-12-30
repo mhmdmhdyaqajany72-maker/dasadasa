@@ -1,0 +1,19 @@
+.dasa-icon {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 auto;
+  vertical-align: -0.18em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dasa-icon--sm { width: 0.9em; height: 0.9em; }
+.dasa-icon--lg { width: 1.4em; height: 1.4em; }
+
+.dasa-icon--decorative {
+  pointer-events: none;
+}

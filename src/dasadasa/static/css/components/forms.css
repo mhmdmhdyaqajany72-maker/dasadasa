@@ -1,20 +1,243 @@
-.dasa-form-field {
+.dasa-form {
   display: grid;
+  gap: var(--dasa-space-5);
+}
+
+.dasa-form__section {
+  display: grid;
+  gap: var(--dasa-space-4);
+}
+
+.dasa-form__section + .dasa-form__section {
+  padding-block-start: var(--dasa-space-5);
+  border-block-start: var(--dasa-border-width) solid var(--dasa-color-border);
+}
+
+.dasa-form__section-title {
+  margin: 0;
+  font-size: var(--dasa-font-size-lg);
+}
+
+.dasa-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dasa-space-4);
+}
+
+.dasa-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--dasa-space-2);
+  padding-block-start: var(--dasa-space-3);
+}
+
+.dasa-field {
+  display: grid;
+  min-width: 0;
+  gap: var(--dasa-space-2);
+}
+
+.dasa-field__label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   gap: var(--dasa-space-1);
-  margin-block-end: var(--dasa-space-4);
+  color: var(--dasa-color-text-strong);
+  font-size: var(--dasa-font-size-sm);
+  font-weight: var(--dasa-font-weight-semibold);
 }
 
-.dasa-form-field__label {
-  color: var(--dasa-color-text);
-  font-weight: var(--dasa-font-weight-medium);
+.dasa-field__required {
+  color: var(--dasa-color-danger);
 }
 
-.dasa-form-field__help {
+.dasa-field__optional,
+.dasa-field__help,
+.dasa-field__meta {
   color: var(--dasa-color-text-muted);
-  font-size: 0.875rem;
+  font-size: var(--dasa-font-size-xs);
+  font-weight: var(--dasa-font-weight-normal);
 }
 
-.dasa-form-field__error {
-  color: var(--dasa-danger);
-  font-size: 0.875rem;
+.dasa-field__help,
+.dasa-field__error {
+  margin: 0;
+  line-height: var(--dasa-line-height-normal);
+}
+
+.dasa-field__error {
+  color: var(--dasa-color-danger);
+  font-size: var(--dasa-font-size-xs);
+}
+
+.dasa-field__control {
+  min-width: 0;
+}
+
+.dasa-control,
+.dasa-select,
+.dasa-textarea {
+  width: 100%;
+  min-height: var(--dasa-control-height-md);
+  border: var(--dasa-border-width) solid var(--dasa-color-border-strong);
+  border-radius: var(--dasa-radius-md);
+  padding: 0.55rem 0.8rem;
+  background: var(--dasa-color-field);
+  color: var(--dasa-color-text);
+  font-size: var(--dasa-font-size-sm);
+  line-height: var(--dasa-line-height-normal);
+  transition:
+    border-color var(--dasa-motion-fast) var(--dasa-ease-standard),
+    box-shadow var(--dasa-motion-fast) var(--dasa-ease-standard),
+    background-color var(--dasa-motion-fast) var(--dasa-ease-standard);
+}
+
+.dasa-control::placeholder,
+.dasa-textarea::placeholder {
+  color: var(--dasa-color-placeholder);
+  opacity: 1;
+}
+
+.dasa-control:hover:not(:disabled, [aria-invalid="true"]),
+.dasa-select:hover:not(:disabled, [aria-invalid="true"]),
+.dasa-textarea:hover:not(:disabled, [aria-invalid="true"]) {
+  border-color: var(--dasa-color-text-muted);
+}
+
+.dasa-control:focus,
+.dasa-select:focus,
+.dasa-textarea:focus {
+  border-color: var(--dasa-color-focus);
+  outline: 0;
+  box-shadow: var(--dasa-shadow-focus);
+}
+
+.dasa-control:disabled,
+.dasa-select:disabled,
+.dasa-textarea:disabled {
+  cursor: not-allowed;
+  border-color: var(--dasa-color-border);
+  background: var(--dasa-color-field-disabled);
+  color: var(--dasa-color-text-disabled);
+  opacity: 1;
+}
+
+.dasa-control[aria-invalid="true"],
+.dasa-select[aria-invalid="true"],
+.dasa-textarea[aria-invalid="true"] {
+  border-color: var(--dasa-color-danger);
+}
+
+.dasa-control[aria-invalid="true"]:focus,
+.dasa-select[aria-invalid="true"]:focus,
+.dasa-textarea[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 0.2rem rgb(165 29 45 / 18%);
+}
+
+.dasa-textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.dasa-control--sm {
+  min-height: var(--dasa-control-height-sm);
+  padding-block: 0.3rem;
+}
+
+.dasa-control--lg {
+  min-height: var(--dasa-control-height-lg);
+  padding-block: 0.75rem;
+  font-size: var(--dasa-font-size-base);
+}
+
+.dasa-input-group {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+}
+
+.dasa-input-group > .dasa-control,
+.dasa-input-group > .dasa-select {
+  min-width: 0;
+  flex: 1 1 auto;
+  border-radius: 0;
+}
+
+.dasa-input-group > :first-child {
+  border-start-start-radius: var(--dasa-radius-md);
+  border-end-start-radius: var(--dasa-radius-md);
+}
+
+.dasa-input-group > :last-child {
+  border-start-end-radius: var(--dasa-radius-md);
+  border-end-end-radius: var(--dasa-radius-md);
+}
+
+.dasa-input-group__addon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--dasa-control-height-md);
+  border: var(--dasa-border-width) solid var(--dasa-color-border);
+  padding-inline: var(--dasa-space-3);
+  background: var(--dasa-color-surface-subtle);
+  color: var(--dasa-color-text-muted);
+  font-size: var(--dasa-font-size-sm);
+  white-space: nowrap;
+}
+
+.dasa-input-group__addon:first-child {
+  border-inline-end: 0;
+  border-start-start-radius: var(--dasa-radius-md);
+  border-end-start-radius: var(--dasa-radius-md);
+}
+
+.dasa-input-group__addon:last-child {
+  border-inline-start: 0;
+  border-start-end-radius: var(--dasa-radius-md);
+  border-end-end-radius: var(--dasa-radius-md);
+}
+
+.dasa-character-count {
+  display: flex;
+  justify-content: flex-end;
+  color: var(--dasa-color-text-muted);
+  font-size: var(--dasa-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.dasa-character-count[data-over-limit="true"] {
+  color: var(--dasa-color-danger);
+}
+
+.dasa-form-error-summary {
+  border: var(--dasa-border-width) solid var(--dasa-color-danger-border);
+  border-inline-start-width: 4px;
+  border-radius: var(--dasa-radius-md);
+  padding: var(--dasa-space-4);
+  background: var(--dasa-color-danger-bg);
+  color: var(--dasa-color-danger);
+}
+
+.dasa-form-error-summary__title {
+  margin: 0 0 var(--dasa-space-2);
+  font-size: var(--dasa-font-size-base);
+  font-weight: var(--dasa-font-weight-semibold);
+}
+
+.dasa-form-error-summary ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.dasa-form-error-summary a {
+  color: inherit;
+}
+
+@media (max-width: 767.98px) {
+  .dasa-form__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

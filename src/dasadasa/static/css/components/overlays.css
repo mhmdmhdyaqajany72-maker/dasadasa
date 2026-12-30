@@ -1,0 +1,102 @@
+.dropdown-menu {
+  z-index: var(--dasa-z-dropdown);
+  min-width: 12rem;
+  border-color: var(--dasa-color-border);
+  border-radius: var(--dasa-radius-md);
+  padding: var(--dasa-space-1);
+  background: var(--dasa-color-surface-overlay);
+  box-shadow: var(--dasa-shadow-md);
+  color: var(--dasa-color-text);
+}
+
+.dropdown-item {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: var(--dasa-space-2);
+  border-radius: var(--dasa-radius-sm);
+  color: var(--dasa-color-text);
+  font-size: var(--dasa-font-size-sm);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: var(--dasa-color-surface-subtle);
+  color: var(--dasa-color-text-strong);
+}
+
+.dropdown-item:active,
+.dropdown-item.active {
+  background: var(--dasa-color-selection);
+  color: var(--dasa-color-primary);
+}
+
+.dropdown-item.text-danger,
+.dropdown-item--danger {
+  color: var(--dasa-color-danger) !important;
+}
+
+.dropdown-divider {
+  border-color: var(--dasa-color-border);
+}
+
+.modal-content {
+  border-color: var(--dasa-color-border);
+  border-radius: var(--dasa-radius-xl);
+  background: var(--dasa-color-surface-overlay);
+  color: var(--dasa-color-text);
+  box-shadow: var(--dasa-shadow-lg);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--dasa-color-border);
+}
+
+.modal-title {
+  color: var(--dasa-color-text-strong);
+  font-size: var(--dasa-font-size-lg);
+  font-weight: var(--dasa-font-weight-semibold);
+}
+
+.modal-backdrop.show {
+  opacity: 1;
+  background: var(--dasa-color-overlay);
+}
+
+.popover {
+  border-color: var(--dasa-color-border);
+  border-radius: var(--dasa-radius-md);
+  background: var(--dasa-color-surface-overlay);
+  color: var(--dasa-color-text);
+  box-shadow: var(--dasa-shadow-md);
+}
+
+.popover-header {
+  border-color: var(--dasa-color-border);
+  background: var(--dasa-color-surface-subtle);
+  color: var(--dasa-color-text-strong);
+}
+
+.popover-body {
+  color: var(--dasa-color-text);
+  font-size: var(--dasa-font-size-sm);
+}
+
+.tooltip {
+  --bs-tooltip-bg: var(--dasa-color-text-strong);
+  --bs-tooltip-color: var(--dasa-color-surface);
+}
+
+.tooltip-inner {
+  border-radius: var(--dasa-radius-sm);
+  padding: var(--dasa-space-2) var(--dasa-space-3);
+  font-family: var(--dasa-font-family);
+  font-size: var(--dasa-font-size-xs);
+}
+
+.dasa-overlay-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dasa-space-2);
+}

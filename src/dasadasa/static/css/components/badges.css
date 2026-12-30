@@ -1,0 +1,56 @@
+.dasa-badge {
+  display: inline-flex;
+  min-height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dasa-space-1);
+  border: var(--dasa-border-width) solid transparent;
+  border-radius: var(--dasa-radius-pill);
+  padding: 0.15rem 0.6rem;
+  font-size: var(--dasa-font-size-xs);
+  font-weight: var(--dasa-font-weight-semibold);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.dasa-badge--sm {
+  min-height: 1.25rem;
+  padding: 0.08rem 0.45rem;
+  font-size: 0.6875rem;
+}
+
+.dasa-badge--primary {
+  background: var(--dasa-color-selection);
+  color: var(--dasa-color-primary);
+}
+
+.dasa-badge--success {
+  border-color: var(--dasa-color-success-border);
+  background: var(--dasa-color-success-bg);
+  color: var(--dasa-color-success);
+}
+
+.dasa-badge--warning {
+  border-color: var(--dasa-color-warning-border);
+  background: var(--dasa-color-warning-bg);
+  color: var(--dasa-color-warning);
+}
+
+.dasa-badge--danger {
+  border-color: var(--dasa-color-danger-border);
+  background: var(--dasa-color-danger-bg);
+  color: var(--dasa-color-danger);
+}
+
+.dasa-badge--info {
+  border-color: var(--dasa-color-info-border);
+  background: var(--dasa-color-info-bg);
+  color: var(--dasa-color-info);
+}
+
+.dasa-badge--neutral,
+.dasa-badge--secondary {
+  border-color: var(--dasa-color-neutral-border);
+  background: var(--dasa-color-neutral-bg);
+  color: var(--dasa-color-text);
+}
