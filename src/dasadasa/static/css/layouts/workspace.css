@@ -2,6 +2,7 @@
   display: flex;
   min-height: 100vh;
   align-items: stretch;
+  background: var(--dasa-color-page);
 }
 
 .dasa-app-main {
@@ -14,43 +15,19 @@
 .dasa-workspace-content {
   width: 100%;
   min-width: 0;
+  flex: 1 1 auto;
   padding: clamp(1rem, 2vw, 2rem);
 }
 
 .dasa-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--dasa-space-4);
-  min-height: 4.5rem;
-  padding: var(--dasa-space-3) var(--dasa-space-6);
-  border-block-end: var(--dasa-border-width) solid var(--dasa-color-border);
-  background: var(--dasa-color-surface);
+  position: sticky;
+  z-index: var(--dasa-z-sticky);
+  inset-block-start: 0;
 }
 
-.dasa-topbar__title {
-  margin: 0;
-  font-size: 1.15rem;
-}
+.dasa-topbar__title { margin: 0; }
 
-.dasa-topbar__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--dasa-space-2);
-}
-
-.dasa-breadcrumbs ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--dasa-space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--dasa-color-text-muted);
-  font-size: 0.8rem;
-}
-
-.dasa-breadcrumbs li + li::before {
-  content: "/";
-  margin-inline-end: var(--dasa-space-2);
+@media (max-width: 991.98px) {
+  .dasa-app-shell { display: block; }
+  .dasa-workspace-content { padding: var(--dasa-space-4); }
 }
