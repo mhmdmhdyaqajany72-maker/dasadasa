@@ -1,6 +1,7 @@
 """FastAPI application composition root."""
 from fastapi import FastAPI
 
+from dasadasa.app.web.preview.router import router as preview_router
 from dasadasa.app.web.static import mount_static_files
 from dasadasa.core.config.settings import get_settings
 
@@ -11,8 +12,6 @@ mount_static_files(app)
 
 # Synthetic UI preview routes are deliberately excluded from production.
 if settings.app_env.lower() in {"local", "test"}:
-    from dasadasa.app.web.preview.router import router as preview_router
-
     app.include_router(preview_router)
 
 
