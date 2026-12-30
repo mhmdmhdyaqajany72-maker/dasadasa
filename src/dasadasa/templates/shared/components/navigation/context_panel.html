@@ -1,18 +1,29 @@
-<aside class="dasa-context-panel" data-context-panel aria-label="{{ ui.context_panel.title | default('پنل جانبی') }}">
-    <div class="dasa-context-panel__header">
-        <h2>{{ ui.context_panel.title | default("اطلاعات و عملیات") }}</h2>
-        <button type="button" class="btn btn-sm btn-outline-secondary"
-                data-context-panel-close aria-label="بستن پنل جانبی">×</button>
+{% from "shared/macros/icons.html" import icon %}
+<aside id="dasa-context-panel" class="dasa-context-panel" data-context-panel
+       aria-label="{{ ui.context_panel.title | default('پنل جانبی') }}">
+  <div class="dasa-context-panel__header">
+    <div>
+      <h2>{{ ui.context_panel.title | default("اطلاعات و عملیات") }}</h2>
+      {% if ui.context_panel.description %}<p class="dasa-context-panel__description">{{ ui.context_panel.description }}</p>{% endif %}
     </div>
-    <div class="dasa-context-panel__body">
-        {% block context_panel_content %}
-            {% for item in ui.context_panel.items | default([], true) %}
-                <div class="dasa-context-panel__item">
-                    <span>{{ item.label }}</span>
-                    {% if item.value %}<strong>{{ item.value }}</strong>{% endif %}
-                    {% if item.url %}<a href="{{ item.url }}">مشاهده</a>{% endif %}
-                </div>
-            {% endfor %}
-        {% endblock %}
-    </div>
+    <button type="button" class="dasa-icon-button" data-context-panel-close aria-label="بستن پنل جانبی">
+      {{ icon("close") }}
+    </button>
+  </div>
+  <div class="dasa-context-panel__body">
+    {% block context_panel_content %}
+      {% for item in ui.context_panel.items | default([], true) %}
+        <div class="dasa-context-panel__item">
+          <span class="dasa-context-panel__label">{{ item.label }}</span>
+          {% if item.value %}<strong>{{ item.value }}</strong>{% endif %}
+          {% if item.url %}<a href="{{ item.url }}">{{ item.action_label | default("مشاهده") }}</a>{% endif %}
+        </div>
+      {% else %}
+        <p class="dasa-field__help">موردی برای نمایش وجود ندارد.</p>
+      {% endfor %}
+    {% endblock %}
+  </div>
 </aside>
+<button class="dasa-drawer-backdrop dasa-drawer-backdrop--context"
+        type="button" data-context-panel-backdrop aria-label="بستن پنل جانبی"
+        tabindex="-1" hidden></button>

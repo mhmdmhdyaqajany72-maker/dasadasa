@@ -1,0 +1,25 @@
+<article class="dasa-card{% if variant == 'raised' %} dasa-card--raised{% elif variant == 'interactive' %} dasa-card--interactive{% endif %}">
+  {% if title or description %}
+  <header class="dasa-card__header">
+    <div>
+      {% if title %}<h2 class="dasa-card__title">{{ title }}</h2>{% endif %}
+      {% if description %}<p class="dasa-card__description">{{ description }}</p>{% endif %}
+    </div>
+    {% block card_actions %}{% endblock %}
+  </header>
+  {% endif %}
+  <div class="dasa-card__body">
+    {% block card_body %}
+      {% if rows %}
+        <dl class="dasa-description-list">
+          {% for row in rows %}
+            <div><dt>{{ row.label }}</dt><dd>{{ row.value }}</dd></div>
+          {% endfor %}
+        </dl>
+      {% endif %}
+    {% endblock %}
+  </div>
+  {% block card_footer %}
+    {% if footer_text %}<footer class="dasa-card__footer">{{ footer_text }}</footer>{% endif %}
+  {% endblock %}
+</article>
