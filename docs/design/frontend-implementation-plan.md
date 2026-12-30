@@ -11,6 +11,7 @@
 5. هر سطح رابط Entrypoint CSS و JavaScript مستقل دارد.
 6. Shared فقط برای اجزای بدون وابستگی دامنه استفاده می‌شود.
 7. ابزار Build جدید در مرحله فعلی اضافه نمی‌شود.
+8. JavaScript اختصاصی ماژول/صفحه فقط زمانی افزوده می‌شود که تعامل واقعی و قرارداد DOM آن صفحه مشخص شده باشد؛ فایل خالی یا تابع بی‌اثر به‌عنوان قابلیت تکمیل‌شده ایجاد نمی‌شود.
 
 ## ۳. Layoutها
 | Layout | مصرف |
@@ -22,12 +23,12 @@
 | layouts/admin/base.html | پنل مدیر و ناظر |
 | layouts/focused/base.html | محیط متمرکز آزمون و مسابقه |
 
-پنل مدیریت شامل Topbar، Sidebar سمت راست، Main Workspace مرکزی و Context Panel اختیاری سمت چپ است. در موبایل Sidebar به Drawer و Context Panel به Offcanvas تبدیل می‌شود.
+پنل مدیریت شامل Topbar سرتاسری، Sidebar سمت راست، Main Workspace مرکزی و Context Panel اختیاری سمت چپ است. در موبایل Sidebar به Drawer و Context Panel به Offcanvas تبدیل می‌شود.
 
 ## ۴. ساختار منابع
 ```text
 src/dasadasa/
-├── app/web/preview/{router.py,data/,view_models/}
+├── app/web/preview/{router.py,data/}
 ├── templates/
 │   ├── layouts/
 │   ├── shared/{components/,macros/,patterns/}
@@ -64,11 +65,11 @@ src/dasadasa/
 |---|---|
 | core/ | DOM، HTTP، CSRF، Theme، فرم و آپلود |
 | components/ | Sidebar، Context Panel، Toast، Modal و Table |
-| modules/ | رفتار مشترک یک دامنه |
+| modules/ | رفتار مشترک یک دامنه، در صورت وجود تعامل مختص دامنه |
 | pages/ | هماهنگی رفتار یک صفحه |
 | entrypoints/ | واردکردن منابع لازم هر محیط |
 
-از ES Modules استفاده شود؛ Global Variable و دست‌کاری innerHTML با داده کاربر ممنوع است. Bootstrap مرجع Modal، Dropdown و Offcanvas باقی می‌ماند.
+از ES Modules استفاده می‌شود؛ Global Variable و دست‌کاری innerHTML با داده کاربر ممنوع است. Bootstrap مرجع Modal، Dropdown و Offcanvas باقی می‌ماند.
 
 ## ۸. داده نمایشی
 Fixtureها در `app/web/preview/data` قرار می‌گیرند. داده باید ساختگی، deterministic و مستقل از DB/Redis/API باشد. Routeهای Preview فقط در local/test ثبت می‌شوند، در OpenAPI دیده نمی‌شوند و در Production نباید موجود باشند.
