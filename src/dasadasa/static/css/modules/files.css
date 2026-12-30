@@ -1,0 +1,2 @@
+.dasa-file-list{display:grid;gap:var(--dasa-space-2)}
+.dasa-file-item{display:flex;align-items:center;justify-content:space-between;gap:var(--dasa-space-3);padding:var(--dasa-space-3);border:1px solid var(--dasa-color-border);border-radius:var(--dasa-radius-md)}

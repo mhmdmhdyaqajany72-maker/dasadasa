@@ -1,14 +1,5 @@
-# Layouts
+# Layout Templates
 
-پوسته‌های مادر صفحات در این پوشه قرار می‌گیرند. هر Layout از base.html ارث می‌برد.
+Layoutها پوسته هر سطح رابط را تعریف می‌کنند. `base.html` سند HTML، lang/fa، dir/rtl، Theme، منابع عمومی و blockهای مشترک را نگه می‌دارد. Layoutهای public، auth، workspace، admin و focused از آن ارث می‌برند. Admin از Workspace ارث می‌برد و نواحی مدیریتی را جایگزین می‌کند.
 
-| Layout | کاربرد |
-|---|---|
-| base.html | HTML document، meta، زبان، جهت، Theme و منابع پایه |
-| public/base.html | وب‌سایت عمومی، Navigation عمومی و Footer |
-| auth/base.html | ورود، ثبت‌نام و بازیابی حساب |
-| workspace/base.html | محیط کاری کاربر واردشده |
-| admin/base.html | پوسته مدیریتی، Sidebar، Topbar و Context Panel شرطی |
-| focused/base.html | آزمون و مسابقه بدون Navigation زائد |
-
-Public و Admin از Design System مشترک استفاده می‌کنند، اما Navigation و ساختار مستقل دارند. Layout فقط پوسته است؛ داده و مجوز را از Backend دریافت می‌کند. Query، بررسی نقش و تغییر وضعیت موجودیت در Layout ممنوع است. تغییر نام Blockها یک تغییر قراردادی است و باید صفحات فرزند و تست‌ها بررسی شوند.
+صفحات نباید سند HTML، Navigation سراسری یا Footer را دوباره تعریف کنند. تغییر نام یا ترتیب blockها نیازمند بررسی صفحه‌های فرزند و تست Compile است. Context Panel اختیاری است؛ در صورت عدم نیاز نباید فضای خالی رزرو کند.

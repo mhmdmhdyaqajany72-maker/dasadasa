@@ -1,0 +1,3 @@
+.dasa-profile-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:var(--dasa-space-4)}
+.dasa-profile-card__details{min-width:0}
+.dasa-profile-section{display:grid;gap:var(--dasa-space-3)}

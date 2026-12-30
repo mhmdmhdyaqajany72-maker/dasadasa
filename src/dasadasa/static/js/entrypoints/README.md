@@ -1,3 +1,3 @@
 # JavaScript Entrypoints
 
-هر محیط Entry Point مستقل دارد: public، auth، workspace، admin و focused. Entry Point فقط ماژول‌های موردنیاز همان محیط را import می‌کند. از import کردن کد مدیریت در صفحات عمومی یا کد آزمون در صفحات معمولی پرهیز کنید.
+هر سطح رابط Entrypoint مستقل دارد. Public نباید JavaScript مدیریت یا آزمون را بارگذاری کند. Entrypoint فقط Core و Componentهای موردنیاز را import می‌کند؛ رفتار پیچیده صفحه در pages/ و رفتار دامنه در modules/ قرار می‌گیرد. تمام فایل‌ها ES Module هستند و از Global Variable استفاده نمی‌کنند.

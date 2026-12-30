@@ -1,0 +1,2 @@
+.dasa-competition-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--dasa-space-4)}
+.dasa-competition-submission{display:grid;gap:var(--dasa-space-4);max-width:60rem}

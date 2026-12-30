@@ -1,0 +1,21 @@
+{% extends "layouts/public/base.html" %}
+{% block title %}{{ ui.page_title | default("داسا") }}{% endblock %}
+{% block main_content %}
+{% set view = page | default({}, true) %}
+{% set items = view.get("items", []) %}
+<section class="dasa-module-page" data-dasa-surface="public">
+  <header class="dasa-page-header">
+    <div><h1>{{ ui.page_title | default("داسا") }}</h1>{% if view.get("description") %}<p>{{ view.get("description") }}</p>{% endif %}</div>
+    {% block page_actions %}{% endblock %}
+  </header>
+  {% if items %}
+  <div class="dasa-module-page__items">
+    {% for item in items %}
+    <article class="dasa-panel"><h2>{{ item.get("title", "عنوان") }}</h2>{% if item.get("description") %}<p>{{ item.get("description") }}</p>{% endif %}</article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="dasa-panel"><p>ساختار اولیه صفحه آماده است؛ محتوای واقعی از View Model ماژول دریافت خواهد شد.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

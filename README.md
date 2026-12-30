@@ -1,75 +1,118 @@
-# Dasadasa — سامانه آموزش، پروژه، همکاری و ارزیابی
+# داسا | سامانه آموزش، پروژه، همکاری و ارزیابی
 
-## تعریف محصول
-Dasadasa بستری برای دوره آموزشی، محتوای عمومی، پروژه، درخواست همکاری، حمایت، مسابقه، آزمون، مدرک و پروفایل حرفه‌ای اشخاص/سازمان‌هاست. این مخزن Foundation و مستندات مهندسی را نگه می‌دارد؛ وجود فایل/پوشه به معنی پیاده‌سازی منطق تجاری نیست.
+داسا بستری یکپارچه برای آموزش، توسعه پروژه، همکاری تخصصی، حمایت از پروژه‌ها، مسابقه، آزمون، گواهینامه و هویت حرفه‌ای اشخاص و سازمان‌هاست.
 
-## رفتارهای تثبیت‌شده محصول
-- خانه، اخبار و رویدادها و ویدئوهای کوتاه عمومی‌اند.
-- هر دوره چند قسمت دارد؛ هر قسمت عنوان، Markdown، یک ویدئو و صفر یا چند پیوست دارد.
-- سه قسمت نخست هر دوره همیشه رایگان‌اند؛ ادامه نیازمند حساب و حق دسترسی خریداری‌شده است.
-- عنوان، توضیح خلاصه، وضعیت و تعداد حامیان پروژه می‌تواند عمومی باشد؛ جزئیات و پیوست محرمانه با ثبت‌نام/تأیید ناظر و مجوز منبع کنترل می‌شود.
-- فرم‌های همکاری برای تعریف پروژه، راهبری، نظارت، بازاریابی/فروش و مشارکت در پروژه با رزومه وجود دارند؛ مهمان هم می‌تواند ارسال کند ولی tracking پنلی ندارد.
-- تیم مستقل ساخته نمی‌شود؛ کاربران پس از تأیید به پروژه متصل می‌شوند. هر پروژه یک راهبر، یک مشاور و یک ناظر دارد.
-- هر پروژه گام‌های تحویل و تأیید دارد؛ تکمیل پروژه پس از تأیید گام‌های لازم و تأیید نهایی است.
-- حمایت در نسخه اول فقط پیشنهاد است؛ پرداخت/تحویل/قرارداد حمایت در سامانه انجام نمی‌شود.
-- مسابقه فردی، ظرفیت بر اساس تعداد اشخاص، پنجره ثبت‌نام مستقل و پاسخ پس از ارسال نهایی/پایان قفل است.
-- آزمون چندمرحله‌ای و زمان‌دار است؛ از هر مرحله در هر تلاش یک سؤال تصادفی انتخاب می‌شود؛ تلاش مجدد حداقل سه روز بعد است.
-- آزمون تماماً چهارگزینه‌ای خودکار و فوری است؛ آزمون ترکیبی پس از ارزیابی و تأیید یک مدیر/ناظر نتیجه را نمایش می‌دهد.
-- مدرک تصویر، عنوان، توضیح، حامیان حقیقی/حقوقی و صفحه اعتبارسنجی دارد.
-- پروفایل حرفه‌ای اشخاص و رکورد مستقل سازمان حقوقی پشتیبانی می‌شود.
+این مخزن با معماری **Modular Monolith** و فناوری‌های Python، FastAPI، Jinja2، SQLAlchemy 2.x و PostgreSQL توسعه می‌یابد. رابط کاربری به‌صورت Server-Side Rendered است و از Bootstrap RTL، CSS بومی و JavaScript مبتنی بر ES Modules استفاده می‌کند.
 
-## معماری مصوب
-Modular Monolith بر اساس PR1: Python، FastAPI، Uvicorn، Pydantic، SQLAlchemy 2.x، asyncpg، PostgreSQL، Alembic، Redis، MinIO، OpenSearch در صورت نیاز، HTTPX، APScheduler، Jinja2 و ابزارهای تست/پایش. هر ماژول چهار لایه Presentation، Application، Domain و Infrastructure دارد. برنامه یک واحد استقرار است؛ استخراج Microservice فقط با نیاز اثبات‌شده و ADR.
+## وضعیت پروژه
+- معماری و ساختار اولیه ماژول‌ها تعریف شده است.
+- Foundation رابط شامل Layoutها، Design Tokens، اجزای مشترک و Entrypointهاست.
+- صفحات تجاری به‌تدریج و همراه با معیار پذیرش و تست تکمیل می‌شوند.
+- داده‌های Preview فقط برای آزمایش رابط در local/test هستند و داده واقعی محصول محسوب نمی‌شوند.
+- وجود فایل یا پوشه به معنی تکمیل رفتار تجاری آن نیست.
 
-## ماژول‌ها
-- identity: هویت و دسترسی — حساب کاربری، ورود، نشست‌ها و نقش‌های سراسری
-- profiles: پروفایل اشخاص و رزومه حرفه‌ای
-- organizations: سازمان‌های حقوقی
-- cms: مدیریت محتوای عمومی، خانه، اخبار و رویدادها
-- short_videos: ویدئوهای کوتاه
-- education: دوره‌ها و آموزش‌ها
-- payments: سفارش، پرداخت و حق دسترسی
-- assessments: آزمون‌ها و ارزیابی
-- credentials: مدارک و اعتبارسنجی
-- projects: پروژه‌ها و گردش‌کار اجرایی
-- collaboration: فرم‌ها و درخواست‌های همکاری
-- sponsorships: حمایت پروژه و حامیان
-- competitions: مسابقه‌ها
-- notifications: اعلانات و یادآوری‌ها
-- files: فایل‌ها و رسانه‌ها
-- content_links: پیوندهای بین‌بخشی
-- audit: ممیزی و تاریخچه تصمیم‌ها
+## فناوری‌ها
+| حوزه | فناوری |
+|---|---|
+| Runtime | Python 3.12 تا 3.13 |
+| Web | FastAPI و Uvicorn |
+| Template | Jinja2 و SSR |
+| UI Framework | Bootstrap RTL 5.3.9 |
+| Frontend | CSS بومی و JavaScript ES Modules |
+| Validation | Pydantic 2 |
+| ORM و Database | SQLAlchemy 2.x، asyncpg و PostgreSQL |
+| Migration | Alembic |
+| Cache / Rate Limit | Redis |
+| File Storage | MinIO |
+| Tests | pytest، pytest-asyncio و pytest-cov |
+| Quality | Ruff و Mypy |
 
-## معماری رابط کاربری
-رابط کاربری با Jinja2 و Server-Side Rendering توسعه می‌یابد. Bootstrap RTL چارچوب پایه است و CSS/JavaScript بومی به‌صورت ES Modules و Entrypointهای مستقل نگهداری می‌شوند. سایت عمومی و پنل مدیریت Design System مشترک، ولی Layout و Navigation مستقل دارند. پنل جانبی Context Panel فقط در صفحات نیازمند فهرست، فیلتر یا عملیات جانبی نمایش داده می‌شود. Theme روشن و تاریک از طریق CSS Tokens و data-bs-theme مدیریت می‌شود و فونت اصلی فارسی Vazirmatn است.
+در مرحله فعلی Node.js، npm، Vite، Sass، Tailwind یا Bundler جدیدی به فرایند فرانت‌اند اضافه نشده است.
 
-- کد Templates: src/dasadasa/templates/
-- منابع عمومی: src/dasadasa/static/
-- اتصال FastAPI به Jinja و Static: src/dasadasa/app/web/
-- راهنمای کامل UI: docs/design/README.md
+## ساختار اصلی
+```text
+src/dasadasa/
+├── app/web/
+│   ├── preview/             # صفحات و داده ساختگی توسعه
+│   ├── context.py           # UI Context مشترک
+│   ├── templating.py        # Jinja2
+│   └── static.py            # منابع عمومی
+├── core/                    # تنظیمات و زیرساخت مشترک
+├── modules/                 # Bounded Contextها
+├── shared/                  # قراردادهای مشترک محدود
+├── templates/
+│   ├── layouts/
+│   ├── shared/
+│   ├── modules/
+│   └── preview/
+└── static/
+    ├── css/
+    ├── js/
+    ├── fonts/
+    ├── icons/
+    ├── images/
+    └── vendor/
+```
+شرح تفصیلی فایل‌ها در [برنامه فرانت‌اند](docs/design/frontend-implementation-plan.md) آمده است.
 
-فایل‌های Upload کاربر، رزومه، پاسخ آزمون و پیوست محرمانه در Static عمومی قرار نمی‌گیرند. این فایل‌ها از ماژول Files و با کنترل مجوز ارائه می‌شوند. فایل Vendor Bootstrap و باینری فونت باید با نسخه و مجوز مشخص به مخزن اضافه شوند؛ مسیر آن‌ها مستند شده است.
+## محیط توسعه
+1. Python سازگار با `.python-version` و ابزار uv را نصب کنید.
+2. فایل محیط را بسازید:
+   ```bash
+   cp .env.example .env
+   ```
+3. وابستگی‌ها را نصب کنید:
+   ```bash
+   uv sync --all-groups
+   ```
+4. سرویس‌های محلی لازم را اجرا کنید:
+   ```bash
+   docker compose up -d postgres redis
+   ```
+5. برنامه را اجرا کنید:
+   ```bash
+   uv run uvicorn dasadasa.app.main:app --reload
+   ```
 
-## راه‌اندازی
-1. Python سازگار با .python-version و uv نصب شود.
-2. .env.example به .env کپی و مقادیر محلی تنظیم شوند.
-3. uv lock در محیط دارای Package Registry اجرا و lock معتبر commit شود.
-4. uv sync --all-groups و docker compose up -d postgres redis اجرا شود.
-5. پس از ساخت اولین Migration معتبر، Alembic روی دیتابیس آزمایشی اجرا شود.
-6. برنامه با uv run uvicorn dasadasa.app.main:app --reload اجرا شود.
+در صورتی که دیتابیس هنوز Migration معتبر ندارد، مسیرهای وابسته به دیتابیس آماده استفاده عملیاتی نیستند. Preview رابط کاربری به دیتابیس نیاز ندارد.
 
-## اصول مهندسی
-ماژول‌ها مالک داده خود هستند؛ cross-module Repository import ممنوع است؛ ORM، Domain و Pydantic جدا هستند؛ مجوز در Backend و سطح منبع بررسی می‌شود؛ فایل خصوصی URL عمومی ندارد؛ عملیات حساس idempotent و audit-able است؛ Migration عملیاتی، انتشار Production، تغییر معماری/امنیت/API ناسازگار و حذف مخرب داده نیازمند تأیید صریح‌اند.
+## پیش‌نمایش رابط کاربری
+در تنظیمات local یا test، صفحه نمونه پنل مدیریت در مسیر زیر قابل مشاهده است:
+```text
+/_preview/admin/dashboard
+```
+این مسیر صرفاً برای توسعه و بازبینی UI است، در OpenAPI نمایش داده نمی‌شود و در محیط‌های غیر از local/test ثبت نمی‌شود. اطلاعات آن ساختگی و در حافظه برنامه تولید می‌شوند. آن را به‌عنوان پنل عملیاتی یا منبع داده واقعی استفاده نکنید.
+
+## آزمون و کنترل کیفیت
+```bash
+uv run pytest
+uv run pytest tests/ui -q
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv run pytest --cov=dasadasa --cov-branch
+```
+تست‌هایی که به PostgreSQL یا Redis نیاز دارند باید با سرویس اختصاصی تست اجرا شوند. تستی که اجرا نشده است نباید موفق گزارش شود.
+
+## اصول توسعه رابط
+- Route داده را از Application می‌گیرد و View Model آماده می‌کند.
+- Template فقط Presentation است؛ دسترسی مستقیم به ORM، Repository یا منطق Domain ممنوع است.
+- CSS و JavaScript هر محیط از Entrypoint مستقل بارگذاری می‌شوند.
+- اجزای مشترک در `templates/shared` نگهداری می‌شوند.
+- فایل خصوصی کاربر در Static عمومی قرار نمی‌گیرد.
+- اعتبارسنجی، احراز هویت، مجوز، CSRF و قواعد تجاری در Backend اعمال می‌شوند.
+- داده Preview نباید به Production یا پایگاه داده واقعی منتقل شود.
 
 ## اسناد مرجع
-- docs/product/requirements.md
-- docs/architecture/overview.md
-- docs/architecture/module-boundaries.md
-- docs/product/access-matrix.md
-- docs/assumptions.md
-- docs/roadmap.md
-- docs/technical-debt.md
-- docs/design/README.md
+- [فهرست اسناد](docs/README.md)
+- [نیازمندی‌های محصول](docs/product/requirements.md)
+- [معماری کلان](docs/architecture/overview.md)
+- [معماری رابط کاربری](docs/design/README.md)
+- [برنامه کامل فرانت‌اند](docs/design/frontend-implementation-plan.md)
+- [ساختار پنل مدیریت](docs/design/admin-workspace.md)
+- [داده‌های Preview](docs/design/preview-data.md)
+- [نقشه راه](docs/roadmap.md)
+- [فرضیات و تصمیم‌های باز](docs/assumptions.md)
 
-## وضعیت Foundation
-مدل نهایی داده، Migrationهای محصول، درگاه پرداخت، قواعد مالیاتی، ارسال ایمیل/SMS، پردازش رسانه و گردش‌های تجاری باید جداگانه طراحی، تأیید، پیاده‌سازی و تست شوند. رابط کاربری نیز در این مرحله Foundation و الگوهای عمومی را فراهم می‌کند؛ صفحات تجاری فقط همراه Use Case و معیار پذیرش پیاده‌سازی می‌شوند.
+## مشارکت
+پیش از افزودن صفحه، ماژول مالک، نوع Layout، View Model، CSS/JS موردنیاز، حالت‌های خالی/خطا و معیار پذیرش آن را مشخص کنید. تغییر معماری، قرارداد عمومی، امنیت، داده یا انتشار عملیاتی تابع فرایند تأیید پروژه است. جزئیات در [CONTRIBUTING.md](CONTRIBUTING.md) و مستندات پروژه قرار دارد.

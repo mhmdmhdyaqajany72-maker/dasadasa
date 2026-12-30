@@ -1,0 +1,3 @@
+.dasa-assessment-layout{display:grid;gap:var(--dasa-space-4)}
+.dasa-assessment-question{padding:var(--dasa-space-4);border:1px solid var(--dasa-color-border);border-radius:var(--dasa-radius-lg);background:var(--dasa-color-surface)}
+.dasa-answer-options{display:grid;gap:var(--dasa-space-3);margin-block-start:var(--dasa-space-4)}

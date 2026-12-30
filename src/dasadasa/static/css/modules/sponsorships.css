@@ -1,0 +1,2 @@
+.dasa-sponsorship-summary{display:grid;gap:var(--dasa-space-3);grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.dasa-sponsor-private{border-inline-start:.25rem solid var(--dasa-brand-accent);padding-inline-start:var(--dasa-space-3)}

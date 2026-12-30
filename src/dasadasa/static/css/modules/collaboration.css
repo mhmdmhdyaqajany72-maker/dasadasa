@@ -1,0 +1,3 @@
+.dasa-collaboration-form{display:grid;gap:var(--dasa-space-4);max-width:54rem}
+.dasa-form-builder__fields{display:grid;gap:var(--dasa-space-3)}
+.dasa-request-review{display:grid;gap:var(--dasa-space-3)}

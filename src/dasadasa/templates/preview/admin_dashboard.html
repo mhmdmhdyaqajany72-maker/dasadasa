@@ -1,0 +1,63 @@
+{% extends "layouts/admin/base.html" %}
+
+{% block title %}خانه مدیریت | پیش‌نمایش داسا{% endblock %}
+
+{% block main_content %}
+<section class="dasa-dashboard" aria-labelledby="dashboard-title">
+    <header class="dasa-page-header">
+        <div>
+            <p class="dasa-eyebrow">نمای کلی سامانه</p>
+            <h1 id="dashboard-title">خانه مدیریت</h1>
+            <p class="dasa-page-header__description">وضعیت کلی فعالیت‌ها و موارد نیازمند پیگیری</p>
+        </div>
+        <span class="dasa-preview-label">داده آزمایشی</span>
+    </header>
+
+    <section class="dasa-dashboard__metrics" aria-label="شاخص‌های سامانه">
+        {% for metric in page.metrics %}
+        <article class="dasa-metric">
+            <span class="dasa-metric__label">{{ metric.label }}</span>
+            <strong class="dasa-metric__value">{{ metric.value }}</strong>
+            <small class="dasa-metric__hint">{{ metric.hint }}</small>
+        </article>
+        {% endfor %}
+    </section>
+
+    <section class="dasa-dashboard__grid">
+        <article class="dasa-panel dasa-dashboard__activity">
+            <div class="dasa-panel__header">
+                <div><h2>فعالیت‌های اخیر</h2><p>آخرین رویدادهای نمونه در سامانه</p></div>
+                <a href="#activities">مشاهده همه</a>
+            </div>
+            <div class="dasa-activity-list">
+                {% for activity in page.activities %}
+                <div class="dasa-activity">
+                    <span class="dasa-activity__marker" aria-hidden="true"></span>
+                    <div class="dasa-activity__content">
+                        <strong>{{ activity.title }}</strong>
+                        <p>{{ activity.description }}</p>
+                        <small>{{ activity.timestamp }}</small>
+                    </div>
+                    <span class="dasa-status">{{ activity.status }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </article>
+        <article class="dasa-panel">
+            <div class="dasa-panel__header"><div><h2>دسترسی سریع</h2><p>میانبرهای نمایشی عملیات مدیریتی</p></div></div>
+            <div class="dasa-quick-actions">
+                {% for action in page.actions %}
+                <a href="{{ action.url }}" class="dasa-quick-action">
+                    <span>{{ action.label }}</span><span aria-hidden="true">←</span>
+                </a>
+                {% endfor %}
+            </div>
+        </article>
+    </section>
+
+    <section class="dasa-panel dasa-dashboard__notice">
+        <strong>محیط پیش‌نمایش رابط کاربری</strong>
+        <p>اطلاعات این صفحه ساختگی است و هیچ عملیات واقعی در سامانه انجام نمی‌دهد.</p>
+    </section>
+</section>
+{% endblock %}
