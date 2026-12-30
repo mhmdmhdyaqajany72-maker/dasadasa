@@ -1,6 +1,7 @@
 @import "../layouts/admin.css";
 @import "../patterns/module-page.css";
 @import "../modules/admin-dashboard.css";
+@import "../modules/design-system-showcase.css";
 @import "../modules/identity.css";
 @import "../modules/profiles.css";
 @import "../modules/organizations.css";
