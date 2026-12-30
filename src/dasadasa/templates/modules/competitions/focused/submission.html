@@ -1,0 +1,10 @@
+{% extends "layouts/focused/base.html" %}
+{% block title %}{{ ui.page_title | default("فعالیت داسا") }}{% endblock %}
+{% block focused_header %}<div class="dasa-focused-brand"><a href="/" aria-label="بازگشت به داسا">داسا</a><span>{{ ui.page_title | default("فعالیت") }}</span></div>{% endblock %}
+{% block main_content %}
+{% set view = page | default({}, true) %}
+<section class="dasa-focused-page" data-dasa-surface="focused">
+  <header><h1>{{ ui.page_title | default("فعالیت") }}</h1>{% if view.description %}<p>{{ view.description }}</p>{% endif %}</header>
+  <div class="dasa-panel"><p>ساختار اولیه محیط متمرکز آماده است؛ داده و کنترل‌های واقعی از ماژول مربوط تأمین خواهند شد.</p></div>
+</section>
+{% endblock %}

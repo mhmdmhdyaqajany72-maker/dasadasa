@@ -1,0 +1,10 @@
+{% extends "layouts/auth/base.html" %}
+{% block title %}{{ ui.page_title | default("ورود به داسا") }}{% endblock %}
+{% block auth_content %}
+{% set view = page | default({}, true) %}
+<section class="dasa-auth-page">
+  <h1>{{ ui.page_title | default("حساب کاربری") }}</h1>
+  {% if view.description %}<p>{{ view.description }}</p>{% endif %}
+  <div class="dasa-auth-page__content">ساختار اولیه صفحه احراز هویت آماده است؛ فرم نهایی باید به قرارداد Identity و CSRF متصل شود.</div>
+</section>
+{% endblock %}

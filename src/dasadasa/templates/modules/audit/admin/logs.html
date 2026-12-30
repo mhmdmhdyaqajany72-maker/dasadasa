@@ -1,0 +1,20 @@
+{% extends "layouts/admin/base.html" %}
+{% block title %}{{ ui.page_title | default("مدیریت داسا") }}{% endblock %}
+{% block main_content %}
+{% set view = page | default({}, true) %}
+<section class="dasa-module-page" data-dasa-surface="admin">
+  <header class="dasa-page-header">
+    <div><h1>{{ ui.page_title | default("مدیریت") }}</h1>{% if view.description %}<p>{{ view.description }}</p>{% endif %}</div>
+    {% block page_actions %}{% endblock %}
+  </header>
+  {% if view.items is defined and view.items %}
+  <div class="dasa-module-page__items">
+    {% for item in view.items %}
+    <article class="dasa-panel"><h2>{{ item.title | default("عنوان") }}</h2>{% if item.description %}<p>{{ item.description }}</p>{% endif %}</article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="dasa-panel"><p>ساختار اولیه صفحه آماده است؛ محتوای واقعی از View Model ماژول دریافت خواهد شد.</p></div>
+  {% endif %}
+</section>
+{% endblock %}
