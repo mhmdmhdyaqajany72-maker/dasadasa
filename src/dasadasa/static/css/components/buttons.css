@@ -1,0 +1,21 @@
+.dasa-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dasa-space-2);
+}
+
+.dasa-icon-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border: var(--dasa-border-width) solid var(--dasa-color-border);
+  border-radius: var(--dasa-radius-md);
+  background: var(--dasa-color-surface);
+  color: var(--dasa-color-text);
+}
+
+.dasa-icon-button:hover {
+  border-color: var(--dasa-color-focus);
+}

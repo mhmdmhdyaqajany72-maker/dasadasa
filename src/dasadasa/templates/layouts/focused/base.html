@@ -1,0 +1,22 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ ui.page_title | default("محیط فعالیت داسا") }}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/entrypoints/focused.css') }}">
+{% endblock %}
+{% block body_class %}dasa-focused{% endblock %}
+{% block body %}
+<main class="dasa-focused-shell" id="main-content">
+    <header class="dasa-focused-header">
+        {% block focused_header %}{% include "shared/components/navigation/brand.html" %}{% endblock %}
+    </header>
+    <section class="dasa-focused-content">
+        {% block main_content %}{% endblock %}
+    </section>
+    {% block focused_footer %}{% endblock %}
+</main>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script type="module" src="{{ url_for('static', path='js/entrypoints/focused.js') }}"></script>
+{% endblock %}

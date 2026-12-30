@@ -1,0 +1,24 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ ui.page_title | default("داسا") }}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/entrypoints/public.css') }}">
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{{ url_for('static', path='js/entrypoints/public.js') }}"></script>
+{% endblock %}
+{% block body_class %}dasa-public{% endblock %}
+{% block body %}
+<div class="dasa-public-shell">
+    <header class="dasa-public-header">
+        {% include "shared/components/navigation/brand.html" %}
+        {% include "shared/components/navigation/public_header.html" %}
+    </header>
+    <main id="main-content" class="dasa-public-main">
+        {% block main_content %}{% endblock %}
+    </main>
+    <footer class="dasa-public-footer">
+        {% block public_footer %}مرکز نوآوری داسا{% endblock %}
+    </footer>
+</div>
+{% endblock %}

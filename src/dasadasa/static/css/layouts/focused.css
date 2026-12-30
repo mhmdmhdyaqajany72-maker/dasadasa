@@ -1,0 +1,20 @@
+.dasa-focused-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.dasa-focused-header {
+  display: flex;
+  align-items: center;
+  padding: var(--dasa-space-4) clamp(1rem, 4vw, 3rem);
+  border-block-end: var(--dasa-border-width) solid var(--dasa-color-border);
+  background: var(--dasa-color-surface);
+}
+
+.dasa-focused-content {
+  width: min(100% - 2rem, 64rem);
+  margin-inline: auto;
+  padding-block: var(--dasa-space-6);
+  flex: 1;
+}

@@ -1,0 +1,20 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ ui.page_title | default("ورود به داسا") }}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/entrypoints/auth.css') }}">
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{{ url_for('static', path='js/entrypoints/auth.js') }}"></script>
+{% endblock %}
+{% block body_class %}dasa-auth{% endblock %}
+{% block body %}
+<main class="dasa-auth-shell" id="main-content">
+    <div class="dasa-auth-brand">
+        {% include "shared/components/navigation/brand.html" %}
+    </div>
+    <section class="dasa-auth-card">
+        {% block auth_content %}{% endblock %}
+    </section>
+</main>
+{% endblock %}

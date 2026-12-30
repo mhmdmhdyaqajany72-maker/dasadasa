@@ -1,0 +1,12 @@
+{% extends "layouts/workspace/base.html" %}
+
+{% block title %}{{ ui.page_title | default("مدیریت داسا") }}{% endblock %}
+{% block styles %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', path='css/entrypoints/admin.css') }}">
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script type="module" src="{{ url_for('static', path='js/entrypoints/admin.js') }}"></script>
+{% endblock %}
+{% block body_class %}dasa-admin{% endblock %}

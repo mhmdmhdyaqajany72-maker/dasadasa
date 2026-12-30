@@ -1,0 +1,10 @@
+{% set variants = {
+    "draft": "secondary",
+    "pending": "warning",
+    "in_progress": "info",
+    "approved": "success",
+    "rejected": "danger",
+    "completed": "success",
+    "cancelled": "secondary"
+} %}
+<span class="badge text-bg-{{ variants.get(status, 'secondary') }}">{{ label }}</span>

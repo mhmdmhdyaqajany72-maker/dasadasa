@@ -1,0 +1,29 @@
+html {
+  min-width: 320px;
+  background: var(--dasa-color-page);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--dasa-color-page);
+  color: var(--dasa-color-text);
+  font-family: var(--dasa-font-family);
+  font-size: var(--dasa-font-size-base);
+  line-height: var(--dasa-line-height-body);
+}
+
+a {
+  color: var(--dasa-color-focus);
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--dasa-color-focus);
+  outline-offset: 2px;
+}

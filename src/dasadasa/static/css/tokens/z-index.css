@@ -1,0 +1,8 @@
+:root {
+  --dasa-z-base: 0;
+  --dasa-z-sticky: 100;
+  --dasa-z-sidebar: 200;
+  --dasa-z-overlay: 800;
+  --dasa-z-modal: 1000;
+  --dasa-z-toast: 1100;
+}
