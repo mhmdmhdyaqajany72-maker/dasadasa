@@ -1,0 +1,35 @@
+.dasa-admin .dasa-sidebar {
+  z-index: var(--dasa-z-sidebar);
+}
+
+.dasa-admin .dasa-workspace-content {
+  flex: 1 1 auto;
+}
+
+.dasa-admin .dasa-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--dasa-space-3);
+  margin-block-end: var(--dasa-space-6);
+}
+
+@media (max-width: 991.98px) {
+  .dasa-app-shell {
+    display: block;
+  }
+
+  .dasa-sidebar {
+    position: fixed;
+    z-index: var(--dasa-z-sidebar);
+    inset-block: 0;
+    inset-inline-end: 0;
+    transform: translateX(105%);
+    transition: transform 180ms ease;
+  }
+
+  .dasa-sidebar.is-open {
+    transform: translateX(0);
+  }
+}

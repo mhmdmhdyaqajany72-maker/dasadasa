@@ -1,0 +1,31 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}{{ ui.page_title | default("فضای کاربری داسا") }}{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/entrypoints/workspace.css') }}">
+{% endblock %}
+{% block scripts %}
+<script type="module" src="{{ url_for('static', path='js/entrypoints/workspace.js') }}"></script>
+{% endblock %}
+{% block body_class %}dasa-workspace{% endblock %}
+{% block body %}
+<div class="dasa-app-shell">
+    {% block sidebar %}
+        {% include "shared/components/navigation/sidebar.html" %}
+    {% endblock %}
+    <div class="dasa-app-main">
+        {% block topbar %}
+            {% include "shared/components/navigation/topbar.html" %}
+        {% endblock %}
+        <main class="dasa-workspace-content" id="main-content">
+            {% block page_header %}{% endblock %}
+            {% block main_content %}{% endblock %}
+        </main>
+    </div>
+    {% block context_panel %}
+        {% if ui.context_panel.visible | default(false) %}
+            {% include "shared/components/navigation/context_panel.html" %}
+        {% endif %}
+    {% endblock %}
+</div>
+{% endblock %}

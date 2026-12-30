@@ -1,0 +1,23 @@
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--dasa-font-family);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--dasa-color-text);
+  font-weight: var(--dasa-font-weight-bold);
+  line-height: 1.4;
+}
+
+small,
+.dasa-text-muted {
+  color: var(--dasa-color-text-muted);
+}

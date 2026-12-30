@@ -1,0 +1,7 @@
+<section class="dasa-empty-state" aria-labelledby="dasa-empty-title">
+    <h2 id="dasa-empty-title">{{ title | default("موردی برای نمایش وجود ندارد") }}</h2>
+    {% if description %}<p>{{ description }}</p>{% endif %}
+    {% if action_url and action_label %}
+        <a class="btn btn-primary" href="{{ action_url }}">{{ action_label }}</a>
+    {% endif %}
+</section>

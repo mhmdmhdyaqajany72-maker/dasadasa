@@ -1,0 +1,18 @@
+<aside class="dasa-context-panel" data-context-panel aria-label="{{ ui.context_panel.title | default('پنل جانبی') }}">
+    <div class="dasa-context-panel__header">
+        <h2>{{ ui.context_panel.title | default("اطلاعات و عملیات") }}</h2>
+        <button type="button" class="btn btn-sm btn-outline-secondary"
+                data-context-panel-close aria-label="بستن پنل جانبی">×</button>
+    </div>
+    <div class="dasa-context-panel__body">
+        {% block context_panel_content %}
+            {% for item in ui.context_panel.items | default([], true) %}
+                <div class="dasa-context-panel__item">
+                    <span>{{ item.label }}</span>
+                    {% if item.value %}<strong>{{ item.value }}</strong>{% endif %}
+                    {% if item.url %}<a href="{{ item.url }}">مشاهده</a>{% endif %}
+                </div>
+            {% endfor %}
+        {% endblock %}
+    </div>
+</aside>

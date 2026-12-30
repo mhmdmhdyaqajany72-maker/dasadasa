@@ -1,0 +1,16 @@
+html[dir="rtl"] {
+  direction: rtl;
+  text-align: start;
+}
+
+.dasa-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.dasa-inline-code,
+.dasa-reference-id {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}

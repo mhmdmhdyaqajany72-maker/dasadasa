@@ -1,0 +1,13 @@
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --dasa-color-page: #101b1a;
+  --dasa-color-surface: #182725;
+  --dasa-color-surface-raised: #203330;
+  --dasa-color-text: #e7f0ed;
+  --dasa-color-text-muted: #b0c2bd;
+  --dasa-color-border: #39514c;
+  --dasa-color-focus: #54c6a5;
+  --dasa-color-sidebar: #071f1e;
+  --dasa-color-sidebar-text: #f4fbf9;
+  --dasa-color-sidebar-muted: #b5cdca;
+}

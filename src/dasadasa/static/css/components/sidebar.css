@@ -1,0 +1,52 @@
+.dasa-sidebar {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex: 0 0 16rem;
+  flex-direction: column;
+  width: 16rem;
+  height: 100vh;
+  padding: var(--dasa-space-4);
+  overflow-y: auto;
+  background: var(--dasa-color-sidebar);
+  color: var(--dasa-color-sidebar-text);
+}
+
+.dasa-sidebar__navigation {
+  display: grid;
+  gap: var(--dasa-space-6);
+  margin-block-start: var(--dasa-space-6);
+}
+
+.dasa-sidebar__group-title {
+  color: var(--dasa-color-sidebar-muted);
+  font-size: 0.8rem;
+}
+
+.dasa-sidebar__list {
+  display: grid;
+  gap: var(--dasa-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dasa-sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: var(--dasa-space-2);
+  padding: var(--dasa-space-2) var(--dasa-space-3);
+  border-radius: var(--dasa-radius-md);
+  color: var(--dasa-color-sidebar-text);
+  text-decoration: none;
+}
+
+.dasa-sidebar__item:hover,
+.dasa-sidebar__item--active {
+  background: var(--dasa-brand-primary);
+  color: #fff;
+}
+
+.dasa-sidebar__count {
+  margin-inline-start: auto;
+}

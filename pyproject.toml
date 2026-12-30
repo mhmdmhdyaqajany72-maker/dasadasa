@@ -45,6 +45,11 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dasadasa"]
+include = [
+  "src/dasadasa/templates/**/*.html",
+  "src/dasadasa/templates/**/*.md",
+  "src/dasadasa/static/**/*",
+]
 
 [tool.pytest.ini_options]
 minversion = "8.0"

@@ -1,0 +1,5 @@
+<nav class="dasa-public-navigation" aria-label="ناوبری وب‌سایت">
+    {% for item in ui.public_navigation | default([], true) %}
+        <a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+</nav>

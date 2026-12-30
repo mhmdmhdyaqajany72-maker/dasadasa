@@ -1,0 +1,14 @@
+:root,
+[data-bs-theme="light"] {
+  color-scheme: light;
+  --dasa-color-page: #f3f6f5;
+  --dasa-color-surface: #ffffff;
+  --dasa-color-surface-raised: #ffffff;
+  --dasa-color-text: #435350;
+  --dasa-color-text-muted: #71817d;
+  --dasa-color-border: #e2ebe8;
+  --dasa-color-focus: #007a5e;
+  --dasa-color-sidebar: #033635;
+  --dasa-color-sidebar-text: #f4fbf9;
+  --dasa-color-sidebar-muted: #b5cdca;
+}

@@ -1,0 +1,23 @@
+<header class="dasa-topbar">
+    <div class="dasa-topbar__heading">
+        <button type="button" class="btn btn-outline-secondary btn-sm"
+                data-sidebar-toggle aria-controls="dasa-primary-sidebar"
+                aria-expanded="false" aria-label="باز کردن منوی اصلی">
+            منو
+        </button>
+        {% include "shared/components/navigation/breadcrumbs.html" %}
+        <h1 class="dasa-topbar__title">{{ ui.page_title | default("فضای کاری") }}</h1>
+    </div>
+    <div class="dasa-topbar__actions">
+        {% if ui.context_panel.visible | default(false) %}
+        <button type="button" class="btn btn-outline-secondary btn-sm"
+                data-context-panel-open aria-expanded="false"
+                aria-label="باز کردن پنل جانبی">اطلاعات جانبی</button>
+        {% endif %}
+        <button type="button" class="btn btn-outline-secondary btn-sm"
+                data-theme-toggle aria-label="تغییر تم روشن و تاریک">
+            تغییر تم
+        </button>
+        {% block topbar_actions %}{% endblock %}
+    </div>
+</header>

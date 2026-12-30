@@ -1,10 +1,13 @@
 """FastAPI application composition root."""
 from fastapi import FastAPI
 
+from dasadasa.app.web.static import mount_static_files
 from dasadasa.core.config.settings import get_settings
 
 settings = get_settings()
 app = FastAPI(title=settings.app_name, debug=settings.app_debug)
+
+mount_static_files(app)
 
 
 @app.get("/health/live", tags=["health"])

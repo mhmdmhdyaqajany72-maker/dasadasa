@@ -1,0 +1,9 @@
+{% macro button(label, variant="primary", size="md", type="button", disabled=false, extra_class="") -%}
+<button
+    type="{{ type }}"
+    class="btn btn-{{ variant }}{% if size != 'md' %} btn-{{ size }}{% endif %} {{ extra_class }}"
+    {% if disabled %}disabled aria-disabled="true"{% endif %}
+>
+    {{ label }}
+</button>
+{%- endmacro %}

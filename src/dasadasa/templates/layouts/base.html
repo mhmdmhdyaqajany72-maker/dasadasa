@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-bs-theme="{{ ui.theme | default('light') }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    {% block meta %}{% endblock %}
+    <title>{% block title %}داسا{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/bootstrap/5.3.9/css/bootstrap.rtl.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/entrypoints/base.css') }}">
+    {% block styles %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <a class="dasa-skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+    {% block body %}{% endblock %}
+    {% include "shared/components/feedback/toast_container.html" %}
+    <script defer src="{{ url_for('static', path='vendor/bootstrap/5.3.9/js/bootstrap.bundle.min.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

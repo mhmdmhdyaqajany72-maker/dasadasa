@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.dasa-skip-link {
+  position: absolute;
+  z-index: var(--dasa-z-toast);
+  inset-block-start: var(--dasa-space-2);
+  inset-inline-start: var(--dasa-space-2);
+  transform: translateY(-180%);
+}
+
+.dasa-skip-link:focus {
+  transform: translateY(0);
+}
