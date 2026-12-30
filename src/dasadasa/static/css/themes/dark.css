@@ -1,13 +1,61 @@
 [data-bs-theme="dark"] {
   color-scheme: dark;
+
   --dasa-color-page: #101b1a;
   --dasa-color-surface: #182725;
-  --dasa-color-surface-raised: #203330;
-  --dasa-color-text: #e7f0ed;
+  --dasa-color-surface-subtle: #1d302d;
+  --dasa-color-surface-raised: #243a36;
+  --dasa-color-surface-overlay: #203430;
+
+  --dasa-color-text: #d9e7e2;
+  --dasa-color-text-strong: #f0f7f4;
   --dasa-color-text-muted: #b0c2bd;
-  --dasa-color-border: #39514c;
-  --dasa-color-focus: #54c6a5;
+  --dasa-color-text-subtle: #8ba39a;
+  --dasa-color-text-disabled: #71847d;
+
+  --dasa-color-border: #39514b;
+  --dasa-color-border-strong: #58736a;
+  --dasa-color-field: #142320;
+  --dasa-color-field-disabled: #203330;
+  --dasa-color-placeholder: #91a59d;
+
+  --dasa-color-primary: #62d4b0;
+  --dasa-color-primary-hover: #83e3c4;
+  --dasa-color-primary-active: #a6f0d6;
+  --dasa-color-primary-contrast: #09271f;
+  --dasa-color-accent: #ff9475;
+  --dasa-color-accent-contrast: #351007;
+  --dasa-color-link: #7de0be;
+  --dasa-color-link-hover: #a7f0d5;
+  --dasa-color-focus: #78dfbd;
+  --dasa-color-focus-ring: rgb(120 223 189 / 28%);
+
+  --dasa-color-success: #83d6a4;
+  --dasa-color-success-bg: #173a2b;
+  --dasa-color-success-border: #326a4b;
+  --dasa-color-warning: #f2ca75;
+  --dasa-color-warning-bg: #3c321b;
+  --dasa-color-warning-border: #6d5828;
+  --dasa-color-danger: #ff9aa5;
+  --dasa-color-danger-bg: #421f27;
+  --dasa-color-danger-border: #7e3c48;
+  --dasa-color-info: #8bc6f4;
+  --dasa-color-info-bg: #1b3448;
+  --dasa-color-info-border: #315d7d;
+  --dasa-color-neutral-bg: #263b36;
+  --dasa-color-neutral-border: #405a52;
+
   --dasa-color-sidebar: #071f1e;
   --dasa-color-sidebar-text: #f4fbf9;
   --dasa-color-sidebar-muted: #b5cdca;
+  --dasa-color-sidebar-hover: #123b36;
+  --dasa-color-sidebar-active: #08785b;
+
+  --dasa-color-overlay: rgb(0 0 0 / 68%);
+  --dasa-color-selection: rgb(98 212 176 / 22%);
+  --dasa-shadow-xs: 0 1px 2px rgb(0 0 0 / 16%);
+  --dasa-shadow-sm: 0 1px 3px rgb(0 0 0 / 20%);
+  --dasa-shadow-md: 0 6px 20px rgb(0 0 0 / 28%);
+  --dasa-shadow-lg: 0 16px 40px rgb(0 0 0 / 38%);
+  --dasa-shadow-focus: 0 0 0 0.2rem var(--dasa-color-focus-ring);
 }

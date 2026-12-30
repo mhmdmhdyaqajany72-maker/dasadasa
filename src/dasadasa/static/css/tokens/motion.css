@@ -1,0 +1,7 @@
+:root {
+  --dasa-motion-fast: 120ms;
+  --dasa-motion-normal: 180ms;
+  --dasa-motion-slow: 260ms;
+  --dasa-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --dasa-ease-emphasized: cubic-bezier(0.2, 0, 0, 1.2);
+}

@@ -1,4 +1,7 @@
 :root {
-  --dasa-shadow-sm: 0 1px 2px rgb(3 54 53 / 8%);
+  --dasa-shadow-xs: 0 1px 2px rgb(3 54 53 / 5%);
+  --dasa-shadow-sm: 0 1px 3px rgb(3 54 53 / 8%);
   --dasa-shadow-md: 0 6px 20px rgb(3 54 53 / 10%);
+  --dasa-shadow-lg: 0 16px 40px rgb(3 54 53 / 15%);
+  --dasa-shadow-focus: 0 0 0 0.2rem rgb(0 107 82 / 22%);
 }

@@ -1,8 +1,18 @@
 :root {
+  /* Keep the scale aligned with Bootstrap's layered components. */
   --dasa-z-base: 0;
-  --dasa-z-sticky: 100;
-  --dasa-z-sidebar: 200;
-  --dasa-z-overlay: 800;
-  --dasa-z-modal: 1000;
-  --dasa-z-toast: 1100;
+  --dasa-z-dropdown: 1000;
+  --dasa-z-sticky: 1020;
+  --dasa-z-fixed: 1030;
+  --dasa-z-drawer-backdrop: 1040;
+  --dasa-z-drawer: 1045;
+  --dasa-z-modal-backdrop: 1050;
+  --dasa-z-modal: 1055;
+  --dasa-z-popover: 1070;
+  --dasa-z-tooltip: 1080;
+  --dasa-z-toast: 1090;
+
+  /* Backwards-compatible names already used by the workspace shell. */
+  --dasa-z-sidebar: var(--dasa-z-fixed);
+  --dasa-z-overlay: var(--dasa-z-drawer);
 }
