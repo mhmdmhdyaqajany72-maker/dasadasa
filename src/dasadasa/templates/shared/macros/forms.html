@@ -47,7 +47,8 @@
     <button type="button" class="dasa-icon-button dasa-password-toggle"
             data-dasa-password-toggle="{{ field_id }}" aria-controls="{{ field_id }}"
             aria-label="نمایش رمز عبور" aria-pressed="false">
-      {{ icon("eye") }}
+      <span data-dasa-password-eye>{{ icon("eye") }}</span>
+      <span data-dasa-password-eye-off hidden>{{ icon("eye-off") }}</span>
     </button>
   </div>
   {% if help_text %}<p class="dasa-field__help" id="{{ field_id }}-help">{{ help_text }}</p>{% endif %}
@@ -83,7 +84,7 @@
 {% if error %}{% set _ = description_ids.append(field_id ~ "-error") %}{% endif %}
 <div class="dasa-field">
   <label class="dasa-field__label" for="{{ field_id }}"><span>{{ label }}</span>{% if required %}<span class="dasa-field__required" aria-hidden="true">*</span>{% endif %}</label>
-  <select id="{{ field_id }}" name="{{ name }}" class="dasa-select"
+  <select id="{{ field_id }}" name="{{ name }}" class="dasa-select{% if size == 'sm' %} dasa-control--sm{% elif size == 'lg' %} dasa-control--lg{% endif %}"
           {% if required %}required aria-required="true"{% endif %}{% if disabled %}disabled{% endif %}
           {% if multiple %}multiple aria-multiselectable="true"{% endif %}
           {% if error %}aria-invalid="true"{% endif %}
@@ -155,23 +156,20 @@
 {% endif %}
 {%- endmacro %}
 
-{% macro checkbox_group(label, name, options, id="", selected=[], description="", error="", required=false, disabled=false) -%}
+{% macro checkbox_group(label, name, options, id="", selected=[], description="", error="", disabled=false) -%}
 {% set group_id = id or name %}
 <fieldset class="dasa-choice-group" {% if disabled %}disabled{% endif %}
-          {% if error %}aria-describedby="{{ group_id }}-error"{% elif description %}aria-describedby="{{ group_id }}-help"{% endif %}>
-  <legend class="dasa-choice-group__legend">
-    {{ label }}{% if required %}<span class="dasa-field__required" aria-hidden="true"> *</span>{% endif %}
-  </legend>
+          {% if error %}aria-describedby="{{ group_id }}-error"{% elif description %}aria-describedby="{{ group_id }}-help"{% endif %}
+          {% if error %}aria-invalid="true"{% endif %}>
+  <legend class="dasa-choice-group__legend">{{ label }}</legend>
   {% if description %}<p class="dasa-field__help" id="{{ group_id }}-help">{{ description }}</p>{% endif %}
   {% for option in options %}
     {% set option_id = group_id ~ "-" ~ loop.index %}
     <div class="dasa-check">
       <input id="{{ option_id }}" name="{{ name }}" type="checkbox" value="{{ option.value }}"
              {% if selected is sequence and selected is not string and option.value in selected %}checked{% endif %}
-             {% if required %}required{% endif %}
              {% if option.disabled | default(false) %}disabled{% endif %}>
-      <label class="dasa-check__label" for="{{ option_id }}">
-        {{ option.label }}
+      <label class="dasa-check__label" for="{{ option_id }}">{{ option.label }}
         {% if option.description %}<span class="dasa-check__description">{{ option.description }}</span>{% endif %}
       </label>
     </div>
@@ -193,25 +191,4 @@
   {% if help_text %}<p class="dasa-field__help" id="{{ field_id }}-help">{{ help_text }}</p>{% endif %}
   {% if error %}<p class="dasa-field__error" id="{{ field_id }}-error">{{ error }}</p>{% endif %}
 </div>
-{%- endmacro %}
-
-{% macro checkbox_group(label, name, options, id="", selected=[], description="", error="", disabled=false) -%}
-{% set group_id = id or name %}
-<fieldset class="dasa-choice-group" {% if disabled %}disabled{% endif %}
-          {% if error %}aria-describedby="{{ group_id }}-error"{% elif description %}aria-describedby="{{ group_id }}-help"{% endif %}>
-  <legend class="dasa-choice-group__legend">{{ label }}</legend>
-  {% if description %}<p class="dasa-field__help" id="{{ group_id }}-help">{{ description }}</p>{% endif %}
-  {% for option in options %}
-    {% set option_id = group_id ~ "-" ~ loop.index %}
-    <div class="dasa-check">
-      <input id="{{ option_id }}" name="{{ name }}" type="checkbox" value="{{ option.value }}"
-             {% if selected is sequence and selected is not string and option.value in selected %}checked{% endif %}
-             {% if option.disabled | default(false) %}disabled{% endif %}>
-      <label class="dasa-check__label" for="{{ option_id }}">{{ option.label }}
-        {% if option.description %}<span class="dasa-check__description">{{ option.description }}</span>{% endif %}
-      </label>
-    </div>
-  {% endfor %}
-  {% if error %}<p class="dasa-field__error" id="{{ group_id }}-error">{{ error }}</p>{% endif %}
-</fieldset>
 {%- endmacro %}
