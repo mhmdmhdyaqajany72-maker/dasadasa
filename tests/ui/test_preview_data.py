@@ -1,4 +1,5 @@
 """Determinism checks for synthetic frontend preview fixtures."""
+
 from dasadasa.app.web.preview.data.assessments import get_assessments_preview
 from dasadasa.app.web.preview.data.competitions import get_competitions_preview
 from dasadasa.app.web.preview.data.dashboard import get_dashboard_preview

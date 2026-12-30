@@ -1,4 +1,6 @@
 """Synthetic collaboration form and request fixtures."""
+
+
 def get_collaboration_preview() -> dict[str, list[dict[str, str]]]:
     return {
         "forms": [

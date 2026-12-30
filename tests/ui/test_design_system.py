@@ -1,4 +1,5 @@
 """Regression tests for the shared Jinja design-system macros and assets."""
+
 import re
 from pathlib import Path
 
@@ -110,7 +111,9 @@ def test_every_css_import_resolves_inside_static_root() -> None:
                 continue
             resolved = (stylesheet.parent / imported).resolve()
             assert STATIC_ROOT.resolve() in resolved.parents or resolved == STATIC_ROOT.resolve()
-            assert resolved.is_file(), f"{stylesheet.relative_to(STATIC_ROOT)} imports missing {imported}"
+            assert resolved.is_file(), (
+                f"{stylesheet.relative_to(STATIC_ROOT)} imports missing {imported}"
+            )
 
 
 def test_every_relative_javascript_import_resolves() -> None:
@@ -121,4 +124,6 @@ def test_every_relative_javascript_import_resolves() -> None:
         for imported in pattern.findall(module.read_text(encoding="utf-8")):
             resolved = (module.parent / imported).resolve()
             assert STATIC_ROOT.resolve() in resolved.parents or resolved == STATIC_ROOT.resolve()
-            assert resolved.is_file(), f"{module.relative_to(STATIC_ROOT)} imports missing {imported}"
+            assert resolved.is_file(), (
+                f"{module.relative_to(STATIC_ROOT)} imports missing {imported}"
+            )

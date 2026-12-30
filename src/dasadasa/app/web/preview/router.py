@@ -1,4 +1,5 @@
 """Development-only routes for visual review of frontend templates."""
+
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
@@ -16,7 +17,12 @@ def _preview_sidebar() -> list[dict[str, object]]:
             "label": "پیش‌نمایش",
             "items": [
                 {"label": "خانه مدیریت", "url": "/_preview/admin/dashboard", "icon": "home"},
-                {"label": "Design System", "url": "/_preview/design-system", "icon": "settings", "active": True},
+                {
+                    "label": "Design System",
+                    "url": "/_preview/design-system",
+                    "icon": "settings",
+                    "active": True,
+                },
             ],
         },
     ]
@@ -40,7 +46,12 @@ async def admin_dashboard(request: Request) -> HTMLResponse:
                 "label": "فضای کار",
                 "items": [
                     {"label": "حساب کاربری", "url": "#account", "icon": "user"},
-                    {"label": "خانه", "url": "/_preview/admin/dashboard", "icon": "home", "active": True},
+                    {
+                        "label": "خانه",
+                        "url": "/_preview/admin/dashboard",
+                        "icon": "home",
+                        "active": True,
+                    },
                     {"label": "پروژه‌ها", "url": "#projects", "icon": "folder"},
                     {"label": "دوره‌ها", "url": "#courses", "icon": "book"},
                     {"label": "محتوا و رسانه", "url": "#content", "icon": "play"},
