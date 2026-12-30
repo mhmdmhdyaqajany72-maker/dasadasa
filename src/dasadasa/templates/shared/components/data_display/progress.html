@@ -1,0 +1,2 @@
+{% from "shared/macros/status.html" import progress %}
+{{ progress(value | default(0), label | default(""), show_value | default(true), variant | default("primary"), max | default(100)) }}

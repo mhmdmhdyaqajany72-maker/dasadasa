@@ -1,0 +1,2 @@
+{% from "shared/macros/status.html" import alert %}
+{{ alert(message | default(""), variant | default("info"), title | default(""), dismissible | default(false), icon_name | default(""), id | default("")) }}

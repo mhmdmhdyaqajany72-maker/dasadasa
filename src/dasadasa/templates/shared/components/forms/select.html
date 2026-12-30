@@ -1,0 +1,2 @@
+{% from "shared/macros/forms.html" import select_field %}
+{{ select_field(label, name, options, id | default(""), selected | default(""), placeholder | default("انتخاب کنید"), help_text | default(""), error | default(""), required | default(false), disabled | default(false), multiple | default(false), size | default("md")) }}

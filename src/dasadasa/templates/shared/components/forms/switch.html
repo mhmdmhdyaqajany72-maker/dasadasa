@@ -1,0 +1,2 @@
+{% from "shared/macros/forms.html" import switch_field %}
+{{ switch_field(label, name, id | default(""), checked | default(false), description | default(""), disabled | default(false)) }}
