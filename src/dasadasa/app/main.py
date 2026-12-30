@@ -9,6 +9,12 @@ app = FastAPI(title=settings.app_name, debug=settings.app_debug)
 
 mount_static_files(app)
 
+# Synthetic UI preview routes are deliberately excluded from production.
+if settings.app_env.lower() in {"local", "test"}:
+    from dasadasa.app.web.preview.router import router as preview_router
+
+    app.include_router(preview_router)
+
 
 @app.get("/health/live", tags=["health"])
 async def liveness() -> dict[str, str]:
