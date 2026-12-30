@@ -1,0 +1,2 @@
+.dasa-organization-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--dasa-space-4)}
+.dasa-organization-card{display:grid;gap:var(--dasa-space-2)}

@@ -1,0 +1,2 @@
+.dasa-short-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--dasa-space-4)}
+.dasa-short-video-card{overflow:hidden;border-radius:var(--dasa-radius-lg);background:var(--dasa-color-surface)}

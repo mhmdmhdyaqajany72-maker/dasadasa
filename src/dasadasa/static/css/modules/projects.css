@@ -1,0 +1,3 @@
+.dasa-project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:var(--dasa-space-4)}
+.dasa-project-step-list{display:grid;gap:var(--dasa-space-3)}
+.dasa-project-step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--dasa-space-3);padding:var(--dasa-space-3);border:1px solid var(--dasa-color-border);border-radius:var(--dasa-radius-md)}

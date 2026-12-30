@@ -1,0 +1,2 @@
+.dasa-content-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--dasa-space-4)}
+.dasa-content-meta{color:var(--dasa-color-text-muted);font-size:.875rem}
