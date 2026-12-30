@@ -20,9 +20,7 @@ function initializeSidebar() {
   let isOpen = false;
 
   function setTriggersExpanded(expanded) {
-    triggers.forEach((trigger) => {
-      trigger.setAttribute("aria-expanded", String(expanded));
-    });
+    triggers.forEach((trigger) => trigger.setAttribute("aria-expanded", String(expanded)));
   }
 
   function focusables() {
@@ -59,6 +57,9 @@ function initializeSidebar() {
   function openDrawer(trigger) {
     if (!mobile.matches || isOpen) return;
     if (trigger instanceof HTMLElement) lastTrigger = trigger;
+
+    window.dispatchEvent(new CustomEvent("dasa:drawer-open", { detail: { source: "sidebar" } }));
+
     isOpen = true;
     sidebar.inert = false;
     sidebar.setAttribute("aria-hidden", "false");
@@ -114,6 +115,10 @@ function initializeSidebar() {
     const target = event.target;
     if (!(target instanceof Element)) return;
     if (target.closest("a[href]") && mobile.matches) closeDrawer(false);
+  });
+
+  window.addEventListener("dasa:drawer-open", (event) => {
+    if (event.detail?.source !== "sidebar") closeDrawer(false);
   });
 
   document.addEventListener("keydown", (event) => {

@@ -16,11 +16,13 @@ function initializeContextPanel() {
   const openTriggers = Array.from(document.querySelectorAll("[data-context-panel-open]"));
   const closeTriggers = Array.from(panel.querySelectorAll("[data-context-panel-close]"));
   const mobile = window.matchMedia(MOBILE_QUERY);
+  const adminShell = panel.closest(".dasa-admin-shell");
   let lastTrigger = null;
   let isOpen = false;
+  let isDesktopCollapsed = false;
 
-  function updateTriggers(open) {
-    openTriggers.forEach((trigger) => trigger.setAttribute("aria-expanded", String(open)));
+  function updateTriggers(expanded) {
+    openTriggers.forEach((trigger) => trigger.setAttribute("aria-expanded", String(expanded)));
   }
 
   function focusables() {
@@ -48,6 +50,9 @@ function initializeContextPanel() {
   function open(trigger) {
     if (!mobile.matches || isOpen) return;
     if (trigger instanceof HTMLElement) lastTrigger = trigger;
+
+    window.dispatchEvent(new CustomEvent("dasa:drawer-open", { detail: { source: "context-panel" } }));
+
     isOpen = true;
     panel.inert = false;
     panel.setAttribute("aria-hidden", "false");
@@ -60,6 +65,15 @@ function initializeContextPanel() {
     document.body.classList.add("dasa-has-open-drawer");
     const target = panel.querySelector("[data-context-panel-close]") || focusables()[0] || panel;
     requestAnimationFrame(() => target.focus());
+  }
+
+  function toggleDesktop() {
+    if (!adminShell) return;
+    isDesktopCollapsed = !isDesktopCollapsed;
+    adminShell.classList.toggle("dasa-admin-shell--context-collapsed", isDesktopCollapsed);
+    panel.inert = isDesktopCollapsed;
+    panel.setAttribute("aria-hidden", String(isDesktopCollapsed));
+    updateTriggers(!isDesktopCollapsed);
   }
 
   function syncViewport() {
@@ -78,14 +92,30 @@ function initializeContextPanel() {
         backdrop.hidden = true;
         backdrop.classList.remove("is-visible");
       }
-      updateTriggers(false);
+      if (isDesktopCollapsed) {
+        panel.setAttribute("aria-hidden", "true");
+        panel.inert = true;
+      }
+      updateTriggers(!isDesktopCollapsed);
       document.body.classList.remove("dasa-has-open-drawer");
     }
   }
 
-  openTriggers.forEach((trigger) => trigger.addEventListener("click", () => open(trigger)));
+  openTriggers.forEach((trigger) => trigger.addEventListener("click", () => {
+    if (mobile.matches) {
+      if (isOpen) close(false);
+      else open(trigger);
+    } else {
+      toggleDesktop();
+    }
+  }));
+
   closeTriggers.forEach((trigger) => trigger.addEventListener("click", () => close()));
   backdrop?.addEventListener("click", () => close());
+
+  window.addEventListener("dasa:drawer-open", (event) => {
+    if (event.detail?.source !== "context-panel") close(false);
+  });
 
   document.addEventListener("keydown", (event) => {
     if (!isOpen || !mobile.matches) return;
