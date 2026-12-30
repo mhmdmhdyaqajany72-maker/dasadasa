@@ -5,113 +5,26 @@
   grid-template-rows: 3.5rem minmax(0, 1fr);
   background: var(--dasa-color-page);
 }
-
-.dasa-admin-shell--with-context {
-  grid-template-columns: 16rem minmax(0, 1fr) 18rem;
-}
-
-.dasa-admin-topbar {
-  position: sticky;
-  z-index: var(--dasa-z-sticky);
-  inset-block-start: 0;
-  grid-column: 1 / -1;
-  grid-row: 1;
-  min-width: 0;
-  background: var(--dasa-brand-accent);
-  color: #ffffff;
-}
-
-.dasa-admin-topbar .dasa-topbar {
-  height: 3.5rem;
-  min-height: 3.5rem;
-  border: 0;
-  background: transparent;
-  color: inherit;
-}
-
+.dasa-admin-shell--with-context { grid-template-columns: 16rem minmax(0, 1fr) 18rem; }
+.dasa-admin-shell--context-collapsed { grid-template-columns: 16rem minmax(0, 1fr); }
+.dasa-admin-shell--context-collapsed > .dasa-context-panel { display: none; }
+.dasa-admin-topbar { position: sticky; z-index: var(--dasa-z-sticky); inset-block-start: 0; grid-column: 1 / -1; grid-row: 1; min-width: 0; background: var(--dasa-brand-accent); color: #fff; }
+.dasa-admin-topbar .dasa-topbar { height: 3.5rem; min-height: 3.5rem; border: 0; background: transparent; color: inherit; }
 .dasa-admin-topbar .dasa-topbar__title,
 .dasa-admin-topbar .dasa-breadcrumbs,
 .dasa-admin-topbar .dasa-breadcrumbs a,
-.dasa-admin-topbar .dasa-breadcrumbs [aria-current="page"] {
-  color: #ffffff;
-}
-
-.dasa-admin-topbar .dasa-icon-button {
-  color: #ffffff;
-}
-
-.dasa-admin-topbar .dasa-icon-button:hover {
-  background: rgb(255 255 255 / 14%);
-}
-
-.dasa-admin .dasa-sidebar {
-  z-index: var(--dasa-z-sidebar);
-  grid-column: 1;
-  grid-row: 2;
-  width: 16rem;
-  min-width: 16rem;
-  height: calc(100vh - 3.5rem);
-  align-self: start;
-}
-
-.dasa-admin-main {
-  grid-column: 2;
-  grid-row: 2;
-  min-width: 0;
-  min-height: calc(100vh - 3.5rem);
-  background: var(--dasa-color-page);
-}
-
-.dasa-admin-main .dasa-workspace-content {
-  width: 100%;
-  min-width: 0;
-  padding: clamp(1rem, 2vw, 2rem);
-}
-
-.dasa-admin-shell--with-context .dasa-context-panel {
-  position: sticky;
-  inset-block-start: 3.5rem;
-  grid-column: 3;
-  grid-row: 2;
-  width: 18rem;
-  height: calc(100vh - 3.5rem);
-}
-
-.dasa-admin .dasa-page-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--dasa-space-3);
-  margin-block-end: var(--dasa-space-6);
-}
-
+.dasa-admin-topbar .dasa-breadcrumbs [aria-current="page"] { color: #fff; }
+.dasa-admin-topbar .dasa-icon-button { color: #fff; }
+.dasa-admin-topbar .dasa-icon-button:hover { background: rgb(255 255 255 / 14%); }
+.dasa-admin .dasa-sidebar { z-index: var(--dasa-z-sidebar); grid-column: 1; grid-row: 2; width: 16rem; min-width: 16rem; height: calc(100vh - 3.5rem); align-self: start; }
+.dasa-admin-main { grid-column: 2; grid-row: 2; min-width: 0; min-height: calc(100vh - 3.5rem); background: var(--dasa-color-page); }
+.dasa-admin-main .dasa-workspace-content { width: 100%; min-width: 0; padding: clamp(1rem, 2vw, 2rem); }
+.dasa-admin-shell--with-context .dasa-context-panel { position: sticky; inset-block-start: 3.5rem; grid-column: 3; grid-row: 2; width: 18rem; height: calc(100vh - 3.5rem); }
+.dasa-admin .dasa-page-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--dasa-space-3); margin-block-end: var(--dasa-space-6); }
 @media (max-width: 991.98px) {
-  .dasa-admin-shell,
-  .dasa-admin-shell--with-context { display: block; }
-
+  .dasa-admin-shell, .dasa-admin-shell--with-context, .dasa-admin-shell--context-collapsed { display: block; }
   .dasa-admin-topbar { position: sticky; inset-block-start: 0; }
-
-  .dasa-admin .dasa-sidebar {
-    position: fixed;
-    z-index: var(--dasa-z-drawer);
-    inset-block: 3.5rem 0;
-    inset-inline-end: 0;
-    width: min(86vw, 19rem);
-    min-width: 0;
-    height: auto;
-  }
-
-  .dasa-admin-shell--with-context .dasa-context-panel {
-    position: fixed;
-    z-index: var(--dasa-z-drawer);
-    inset-block: 3.5rem 0;
-    inset-inline-start: 0;
-    width: min(88vw, 23rem);
-    height: auto;
-  }
-
-  .dasa-admin-main {
-    min-height: calc(100vh - 3.5rem);
-  }
+  .dasa-admin .dasa-sidebar { position: fixed; z-index: var(--dasa-z-drawer); inset-block: 3.5rem 0; inset-inline-end: 0; width: min(86vw, 19rem); min-width: 0; height: auto; }
+  .dasa-admin-shell--with-context .dasa-context-panel, .dasa-admin-shell--context-collapsed .dasa-context-panel { display: flex; position: fixed; z-index: var(--dasa-z-drawer); inset-block: 3.5rem 0; inset-inline-start: 0; width: min(88vw, 23rem); height: auto; }
+  .dasa-admin-main { min-height: calc(100vh - 3.5rem); }
 }

@@ -1,5 +1,15 @@
-{% from "shared/macros/tables.html" import data_table %}
-{% call(slot) data_table(table_id | default("dasa-data-table"), caption | default(""), responsive | default(true), density | default("comfortable"), striped | default(false)) %}
-  {% if slot == "head" %}{% block table_head %}{% endblock %}{% endif %}
-  {% if slot == "body" %}{% block table_body %}{% endblock %}{% endif %}
-{% endcall %}
+{% macro render_data_table(table_id, columns, rows, caption="", density="comfortable", striped=false) -%}
+<div class="dasa-table-wrapper">
+  <table id="{{ table_id }}" class="dasa-table{% if density == 'compact' %} dasa-table--compact{% endif %}{% if striped %} dasa-table--striped{% endif %}">
+    {% if caption %}<caption>{{ caption }}</caption>{% endif %}
+    <thead><tr>{% for column in columns %}<th scope="col">{{ column.label }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>{% for column in columns %}<td>{{ row.get(column.key, "") }}</td>{% endfor %}</tr>
+      {% else %}
+        <tr><td class="dasa-table__empty" colspan="{{ columns | length }}">موردی برای نمایش وجود ندارد.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{%- endmacro %}

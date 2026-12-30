@@ -1,25 +1,25 @@
+{% from "shared/macros/status.html" import badge %}
+{% macro render_card(title="", description="", rows=[], variant="default", footer_text="", status="", action_label="", action_url="") -%}
 <article class="dasa-card{% if variant == 'raised' %} dasa-card--raised{% elif variant == 'interactive' %} dasa-card--interactive{% endif %}">
-  {% if title or description %}
+  {% if title or description or status or action_label %}
   <header class="dasa-card__header">
     <div>
       {% if title %}<h2 class="dasa-card__title">{{ title }}</h2>{% endif %}
       {% if description %}<p class="dasa-card__description">{{ description }}</p>{% endif %}
     </div>
-    {% block card_actions %}{% endblock %}
+    {% if status %}{{ badge(status, "neutral") }}{% endif %}
   </header>
   {% endif %}
   <div class="dasa-card__body">
-    {% block card_body %}
-      {% if rows %}
-        <dl class="dasa-description-list">
-          {% for row in rows %}
-            <div><dt>{{ row.label }}</dt><dd>{{ row.value }}</dd></div>
-          {% endfor %}
-        </dl>
-      {% endif %}
-    {% endblock %}
+    {% for row in rows %}
+      <div class="dasa-key-value"><span>{{ row.label }}</span><strong>{{ row.value }}</strong></div>
+    {% endfor %}
   </div>
-  {% block card_footer %}
-    {% if footer_text %}<footer class="dasa-card__footer">{{ footer_text }}</footer>{% endif %}
-  {% endblock %}
+  {% if footer_text or action_label %}
+  <footer class="dasa-card__footer">
+    {% if footer_text %}<span>{{ footer_text }}</span>{% endif %}
+    {% if action_label and action_url %}<a href="{{ action_url }}">{{ action_label }}</a>{% endif %}
+  </footer>
+  {% endif %}
 </article>
+{%- endmacro %}
