@@ -1,9 +1,5 @@
 # UI Tests
 
-این پوشه تست‌های Foundation رابط کاربری را نگهداری می‌کند.
+تست رابط شامل Compile قالب‌ها، Render صفحه با View Model ساختگی، Autoescape، Layout inheritance، UI Context، بارگذاری CSS/JS، رفتارهای قابل آزمون و عدم دسترسی Preview در Production است.
 
-- test_template_environment.py: Compile قالب‌ها، مسیر Template و Autoescape.
-- test_ui_context.py: Theme مجاز، Context Panel پیش‌فرض و داده‌های پوسته.
-- test_static_mount.py: Mount شدن StaticFiles در مسیر نام‌گذاری‌شده.
-
-تست‌های Browser، Responsive و Accessibility به مرحله‌ای موکول می‌شوند که صفحه‌های واقعی و فایل‌های Bootstrap/Vazirmatn در دسترس باشند. نتیجه اجرا‌نشده نباید موفق گزارش شود.
+Fixtures این پوشه باید ساختگی و deterministic باشند. تست UI نباید به داده واقعی کاربر یا سرویس عملیاتی متصل شود. تست‌هایی که به مرورگر واقعی یا دیتابیس نیاز دارند باید در گروه مستقل و با پیش‌نیاز مشخص اجرا شوند.

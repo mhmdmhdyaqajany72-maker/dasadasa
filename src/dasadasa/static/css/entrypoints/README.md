@@ -1,3 +1,3 @@
 # CSS Entrypoints
 
-هر محیط یک فایل Entry Point دارد: base، public، auth، workspace، admin و focused. ترتیب ورودی باید Token، Theme و Base را پیش از Component و Layout بارگذاری کند. Entrypoint مدیریتی نباید در سایت عمومی بارگذاری شود. فعلاً از CSS @import بومی استفاده می‌شود و Build Tool جدیدی لازم نیست.
+هر محیط فقط یک Entrypoint اصلی دارد: base، public، auth، workspace، admin و focused. Entrypoint ترتیب واردکردن لایه‌های CSS را تعیین می‌کند و نباید فایل‌های اختصاصی محیط دیگر را بارگذاری کند. Base باید قبل از صفحه و Layout بارگذاری شود. وابستگی‌ها را از طریق importهای نسبی و صریح نگه دارید.

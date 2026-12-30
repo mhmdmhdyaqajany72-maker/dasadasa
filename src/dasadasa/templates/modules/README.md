@@ -1,12 +1,7 @@
 # Module Templates
 
-قالب‌های اختصاصی هر Bounded Context در این پوشه نگهداری می‌شوند. نام پوشه باید با نام ماژول در src/dasadasa/modules/ یکسان باشد.
+صفحات هر ماژول در پوشه هم‌نام با Bounded Context Backend نگهداری می‌شوند. صفحه‌ها در صورت نیاز در public، workspace، admin یا focused تفکیک می‌شوند. Template متعلق به یک ماژول نباید Template خصوصی ماژول دیگر را Include کند.
 
-ساختار در صورت نیاز:
-- public/: صفحات بدون ورود.
-- workspace/: صفحات کاربر واردشده.
-- admin/: صفحات مدیریتی و نظارتی.
+هر پوشه ماژول باید README مختصر شامل هدف، فهرست صفحه‌ها، Layout مصرفی، View Model مورد انتظار، Componentهای مشترک و معیار پذیرش داشته باشد. داده‌ها از Route و View Model می‌آیند؛ Template به Repository یا ORM دسترسی ندارد.
 
-این زیرپوشه‌ها فقط در صورت وجود صفحه واقعی ایجاد می‌شوند. هر صفحه از Layout مناسب ارث می‌برد، View Model مستقل دریافت می‌کند و از Shared Components استفاده می‌کند. قالب یک ماژول نباید Template خصوصی ماژول دیگر را Include کند.
-
-ماژول‌های فعلی: identity، profiles، organizations، cms، short_videos، education، projects، collaboration، sponsorships، competitions، assessments، credentials، payments، notifications، audit، files و content_links.
+قالب استاندارد مسیر: `modules/<module>/<surface>/<page>.html`.

@@ -1,37 +1,36 @@
-# Templates — راهنمای کامل Jinja2
+# Templates — راهنمای Jinja2
 
 ## مسئولیت
-این مسیر تمام HTMLهای Server-Side Rendered را نگه می‌دارد. قالب فقط Presentation است؛ Query پایگاه داده، منطق Domain، مجوزدهی، تراکنش و فراخوانی سرویس خارجی در Jinja ممنوع است.
+این مسیر HTMLهای Server-Side Rendered را نگه می‌دارد. Template فقط Presentation است و نباید به ORM، Repository، دیتابیس، سرویس خارجی یا منطق Domain دسترسی داشته باشد.
 
 ## ساختار
-- layouts/: پوسته‌های عمومی، احراز هویت، Workspace، مدیریت و محیط متمرکز.
+- layouts/: پوسته Public، Auth، Workspace، Admin و Focused.
+- shared/components/: اجزای مستقل و عمومی.
 - shared/macros/: قطعات کوچک پارامتریک.
-- shared/components/: اجزای مستقل و قابل استفاده مجدد.
-- shared/patterns/: ترکیب چند Component در الگوی صفحه.
-- modules/: صفحات متعلق به هر Bounded Context.
-- errors/: صفحات خطای HTML.
-- emails/: قالب‌های مستقل ایمیل.
-
-## وراثت Layout
-هر صفحه از Layout مناسب ارث می‌برد. layouts/base.html سند HTML، زبان، جهت، Theme و منابع عمومی را تعریف می‌کند. Layoutهای فرزند فقط ساختار محیط و Blockهای لازم را مشخص می‌کنند. Public و Admin از Design System مشترک، ولی از Navigation و Layout مستقل استفاده می‌کنند.
+- shared/patterns/: ترکیب چند Component در الگوهای پرتکرار.
+- modules/: صفحات ماژول دامنه متناظر.
+- preview/: صفحات فقط نمایشی local/test.
+- errors/: صفحات خطای HTTP.
+- emails/: قالب ایمیل.
 
 ## قرارداد داده
-هر صفحه request و ui را دریافت می‌کند. ui داده‌های پوسته مانند surface، theme، page_title، breadcrumbs، sidebar_groups و context_panel را نگه می‌دارد. داده اختصاصی صفحه در View Model مستقل و با نام page یا نام صریح‌تر ارسال می‌شود. View Model در Presentation ماژول ساخته می‌شود؛ Template به Repository یا ORM دسترسی ندارد.
+هر صفحه `request`، `ui` و View Model مختص صفحه را دریافت می‌کند. `ui` برای Theme، surface، عنوان، Breadcrumb و Navigation است؛ `page` یا نام صریح دیگر برای داده همان صفحه. View Model در Presentation ساخته می‌شود.
 
-## Shared
-Macro برای قطعات کوچک و بدون چرخه عمر، Component برای جزء مستقل و Pattern برای ترکیب چند Component است. اجزای دارای منطق تجاری یا وابستگی به یک حوزه نباید در Shared قرار گیرند.
-
-## Modules
-هر پوشه با نام ماژول Backend متناظر است. صفحات در صورت نیاز در public، workspace و admin تفکیک می‌شوند. Template یک ماژول نباید Template خصوصی ماژول دیگر را Include کند.
-
-## امنیت
-Autoescape برای HTML فعال است. از safe روی داده خام کاربر استفاده نکنید. Markdown قبل از نمایش باید پاک‌سازی شود. فایل خصوصی از Static عمومی سرو نمی‌شود. CSRF برای عملیات تغییردهنده الزامی است. مخفی کردن دکمه جایگزین مجوزدهی در Backend نیست.
+## انتخاب Layout
+- Public: محتوای قابل مشاهده عمومی.
+- Auth: احراز هویت.
+- Workspace: کاربر ثبت‌نام‌شده.
+- Admin: مدیر و ناظر مجاز.
+- Focused: آزمون و مسابقه.
 
 ## نام‌گذاری
-فایل‌ها snake_case.html هستند؛ مسیر Template نسبت به ریشه این پوشه نوشته می‌شود، مانند modules/projects/admin/list.html. نام‌های list، detail، create، edit و review برای کاربردهای متداول توصیه می‌شوند.
+فایل snake_case.html است. نام Template نسبت به ریشه این مسیر نوشته می‌شود؛ مانند `modules/projects/admin/list.html`. نام رایج صفحه‌ها list، detail، form، create، edit و review است.
 
-## افزودن صفحه
-مالک دامنه و Route را مشخص کنید؛ View Model را در Presentation بسازید؛ Layout مناسب را انتخاب کنید؛ از Shared استفاده کنید؛ CSS/JS را فقط در صورت نیاز و در Namespace ماژول اضافه کنید؛ حالت‌های موفق، خطا، خالی، Loading و عدم مجوز را پوشش دهید؛ تست Render و Escape بنویسید.
+## امنیت
+Autoescape فعال بماند. روی داده خام کاربر از `safe` استفاده نشود. Markdown قبل از نمایش پاک‌سازی شود. فایل خصوصی URL عمومی ندارد. CSRF برای عملیات تغییردهنده الزامی است. نمایش ندادن دکمه جایگزین مجوزدهی نیست.
+
+## Component و Pattern
+Macro برای قطعات کوچک، Component برای جزء مستقل و Pattern برای ترکیب چند Component است. Shared نباید وابسته به ماژول تجاری خاص شود. ورودی Componentها باید روشن و مستند باشد.
 
 ## تست
-تمام Templateها باید Compile شوند. صفحات حساس با Request و View Model معتبر Render شوند. Autoescape، ارث‌بری Layout، Context Panel اختیاری، مسیر Static و حالت‌های Empty/Error تست شوند. جزئیات در docs/design/ قرار دارد.
+تمام Templateها Compile شوند. صفحات اصلی با View Model نمونه Render شوند. Autoescape، RTL، Layout inheritance، حالت‌های Empty/Error/Forbidden و Context Panel اختیاری بررسی شوند.
