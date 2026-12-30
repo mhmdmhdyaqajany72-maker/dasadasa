@@ -4,6 +4,7 @@ from fastapi.responses import HTMLResponse
 
 from dasadasa.app.web.context import build_ui_context
 from dasadasa.app.web.templating import get_templates
+
 from .data.dashboard import get_dashboard_preview
 
 router = APIRouter(prefix="/_preview", tags=["ui-preview"])

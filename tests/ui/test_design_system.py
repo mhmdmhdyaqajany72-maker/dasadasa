@@ -1,6 +1,6 @@
 """Regression tests for the shared Jinja design-system macros and assets."""
-from pathlib import Path
 import re
+from pathlib import Path
 
 from dasadasa.app.web.templating import get_templates
 
