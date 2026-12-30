@@ -19,7 +19,7 @@
         {{ icon("moon") }}
       </button>
       {% if ui.notification_url %}
-        <a class="dasa-icon-button" href="{{ ui.notification_url }}"
+        <a class="dasa-icon-button dasa-topbar__notification-link" href="{{ ui.notification_url }}"
            aria-label="اعلان‌ها{% if ui.notification_count %}، {{ ui.notification_count }} اعلان خوانده‌نشده{% endif %}">
           {{ icon("bell") }}
           {% if ui.notification_count %}<span class="dasa-topbar__notification-count">{{ ui.notification_count }}</span>{% endif %}
