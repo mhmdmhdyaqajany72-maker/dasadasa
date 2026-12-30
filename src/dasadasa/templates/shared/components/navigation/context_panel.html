@@ -12,7 +12,7 @@
   </div>
   <div class="dasa-context-panel__body">
     {% block context_panel_content %}
-      {% for item in ui.context_panel.items | default([], true) %}
+      {% for item in ui.context_panel["items"] | default([], true) %}
         <div class="dasa-context-panel__item">
           <span class="dasa-context-panel__label">{{ item.label }}</span>
           {% if item.value %}<strong>{{ item.value }}</strong>{% endif %}
