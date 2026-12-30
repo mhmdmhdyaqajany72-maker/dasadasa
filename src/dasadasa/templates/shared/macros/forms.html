@@ -1,0 +1,172 @@
+{% macro _field_ids(field_id, help_text, error) -%}
+{% set ids = [] %}
+{% if help_text %}{% set _ = ids.append(field_id ~ "-help") %}{% endif %}
+{% if error %}{% set _ = ids.append(field_id ~ "-error") %}{% endif %}
+{{ ids | join(" ") }}
+{%- endmacro %}
+
+{% macro input_field(label, name, id="", input_type="text", value="", placeholder="", help_text="", error="", required=false, disabled=false, readonly=false, autocomplete="", inputmode="", maxlength=none, min=none, max=none, step=none, size="md", describedby="") -%}
+{% set field_id = id or name %}
+{% set allowed_types = ["text", "email", "password", "number", "search", "url", "tel", "date", "time"] %}
+{% set safe_type = input_type if input_type in allowed_types else "text" %}
+<div class="dasa-field">
+  <label class="dasa-field__label" for="{{ field_id }}">
+    <span>{{ label }}</span>
+    {% if required %}<span class="dasa-field__required" aria-hidden="true">*</span>{% endif %}
+  </label>
+  <input id="{{ field_id }}" name="{{ name }}" type="{{ safe_type }}"
+         class="dasa-control{% if size == 'sm' %} dasa-control--sm{% elif size == 'lg' %} dasa-control--lg{% endif %}"
+         value="{{ value }}" placeholder="{{ placeholder }}"
+         {% if required %}required aria-required="true"{% endif %}
+         {% if disabled %}disabled{% endif %}
+         {% if readonly %}readonly{% endif %}
+         {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+         {% if inputmode %}inputmode="{{ inputmode }}"{% endif %}
+         {% if maxlength is not none %}maxlength="{{ maxlength }}"{% endif %}
+         {% if min is not none %}min="{{ min }}"{% endif %}
+         {% if max is not none %}max="{{ max }}"{% endif %}
+         {% if step is not none %}step="{{ step }}"{% endif %}
+         {% if error %}aria-invalid="true"{% endif %}
+         {% set field_description = _field_ids(field_id, help_text, error) %}
+         {% if describedby or field_description %}aria-describedby="{{ (describedby ~ ' ' ~ field_description).strip() }}"{% endif %}>
+  {% if help_text %}<p class="dasa-field__help" id="{{ field_id }}-help">{{ help_text }}</p>{% endif %}
+  {% if error %}<p class="dasa-field__error" id="{{ field_id }}-error">{{ error }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro textarea_field(label, name, id="", value="", placeholder="", help_text="", error="", required=false, disabled=false, rows=4, maxlength=none, show_count=false) -%}
+{% set field_id = id or name %}
+{% set description_ids = [] %}
+{% if help_text %}{% set _ = description_ids.append(field_id ~ "-help") %}{% endif %}
+{% if error %}{% set _ = description_ids.append(field_id ~ "-error") %}{% endif %}
+<div class="dasa-field">
+  <label class="dasa-field__label" for="{{ field_id }}">
+    <span>{{ label }}</span>{% if required %}<span class="dasa-field__required" aria-hidden="true">*</span>{% endif %}
+  </label>
+  <textarea id="{{ field_id }}" name="{{ name }}" rows="{{ rows }}"
+            class="dasa-textarea" placeholder="{{ placeholder }}"
+            {% if required %}required aria-required="true"{% endif %}
+            {% if disabled %}disabled{% endif %}
+            {% if maxlength is not none %}maxlength="{{ maxlength }}"{% endif %}
+            {% if error %}aria-invalid="true"{% endif %}
+            {% if description_ids %}aria-describedby="{{ description_ids | join(' ') }}"{% endif %}
+            {% if show_count and maxlength is not none %}data-dasa-character-count data-max-length="{{ maxlength }}"{% endif %}>{{ value }}</textarea>
+  <div class="dasa-field__meta">
+    {% if help_text %}<p class="dasa-field__help" id="{{ field_id }}-help">{{ help_text }}</p>{% endif %}
+    {% if error %}<p class="dasa-field__error" id="{{ field_id }}-error">{{ error }}</p>{% endif %}
+    {% if show_count and maxlength is not none %}
+      <p class="dasa-character-count" data-dasa-character-output="{{ field_id }}" aria-live="polite">۰ از {{ maxlength }} نویسه</p>
+    {% endif %}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro select_field(label, name, options, id="", selected="", placeholder="انتخاب کنید", help_text="", error="", required=false, disabled=false, multiple=false, size="md") -%}
+{% set field_id = id or name %}
+{% set description_ids = [] %}
+{% if help_text %}{% set _ = description_ids.append(field_id ~ "-help") %}{% endif %}
+{% if error %}{% set _ = description_ids.append(field_id ~ "-error") %}{% endif %}
+<div class="dasa-field">
+  <label class="dasa-field__label" for="{{ field_id }}">
+    <span>{{ label }}</span>{% if required %}<span class="dasa-field__required" aria-hidden="true">*</span>{% endif %}
+  </label>
+  <select id="{{ field_id }}" name="{{ name }}" class="dasa-select"
+          {% if required %}required aria-required="true"{% endif %}
+          {% if disabled %}disabled{% endif %}
+          {% if multiple %}multiple aria-multiselectable="true"{% endif %}
+          {% if error %}aria-invalid="true"{% endif %}
+          {% if description_ids %}aria-describedby="{{ description_ids | join(' ') }}"{% endif %}>
+    {% if not multiple %}<option value="">{{ placeholder }}</option>{% endif %}
+    {% for option in options %}
+      <option value="{{ option.value }}"
+              {% if selected is sequence and selected is not string and option.value in selected %}selected{% elif option.value == selected %}selected{% endif %}
+              {% if option.disabled | default(false) %}disabled{% endif %}>
+        {{ option.label }}
+      </option>
+    {% endfor %}
+  </select>
+  {% if help_text %}<p class="dasa-field__help" id="{{ field_id }}-help">{{ help_text }}</p>{% endif %}
+  {% if error %}<p class="dasa-field__error" id="{{ field_id }}-error">{{ error }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro checkbox_field(label, name, id="", value="1", checked=false, description="", required=false, disabled=false) -%}
+{% set field_id = id or name %}
+<div class="dasa-check">
+  <input id="{{ field_id }}" name="{{ name }}" type="checkbox" value="{{ value }}"
+         {% if checked %}checked{% endif %}
+         {% if required %}required{% endif %}
+         {% if disabled %}disabled{% endif %}>
+  <label class="dasa-check__label" for="{{ field_id }}">
+    {{ label }}
+    {% if description %}<span class="dasa-check__description">{{ description }}</span>{% endif %}
+  </label>
+</div>
+{%- endmacro %}
+
+{% macro radio_group(label, name, options, id="", selected="", description="", error="", required=false, disabled=false) -%}
+{% set group_id = id or name %}
+<fieldset class="dasa-choice-group" {% if disabled %}disabled{% endif %}
+          {% if error %}aria-describedby="{{ group_id }}-error"{% elif description %}aria-describedby="{{ group_id }}-help"{% endif %}>
+  <legend class="dasa-choice-group__legend">
+    {{ label }}{% if required %}<span class="dasa-field__required" aria-hidden="true"> *</span>{% endif %}
+  </legend>
+  {% if description %}<p class="dasa-field__help" id="{{ group_id }}-help">{{ description }}</p>{% endif %}
+  {% for option in options %}
+    {% set option_id = group_id ~ "-" ~ loop.index %}
+    <div class="dasa-radio">
+      <input id="{{ option_id }}" name="{{ name }}" type="radio" value="{{ option.value }}"
+             {% if option.value == selected %}checked{% endif %}
+             {% if required %}required{% endif %}
+             {% if option.disabled | default(false) %}disabled{% endif %}>
+      <label class="dasa-radio__label" for="{{ option_id }}">
+        {{ option.label }}
+        {% if option.description %}<span class="dasa-radio__description">{{ option.description }}</span>{% endif %}
+      </label>
+    </div>
+  {% endfor %}
+  {% if error %}<p class="dasa-field__error" id="{{ group_id }}-error">{{ error }}</p>{% endif %}
+</fieldset>
+{%- endmacro %}
+
+{% macro switch_field(label, name, id="", checked=false, description="", disabled=false) -%}
+{% set field_id = id or name %}
+<div class="dasa-switch">
+  <input class="form-check-input" id="{{ field_id }}" name="{{ name }}" type="checkbox"
+         role="switch" value="1" {% if checked %}checked{% endif %}
+         {% if disabled %}disabled{% endif %}>
+  <label class="dasa-switch__label" for="{{ field_id }}">
+    {{ label }}
+    {% if description %}<span class="dasa-switch__description">{{ description }}</span>{% endif %}
+  </label>
+</div>
+{%- endmacro %}
+
+{% macro input_group(name, id="", input_type="text", value="", prefix="", suffix="", placeholder="", label="", help_text="", error="") -%}
+{% set field_id = id or name %}
+<div class="dasa-field">
+  {% if label %}<label class="dasa-field__label" for="{{ field_id }}">{{ label }}</label>{% endif %}
+  <div class="dasa-input-group">
+    {% if prefix %}<span class="dasa-input-group__addon">{{ prefix }}</span>{% endif %}
+    <input class="dasa-control" type="{{ input_type }}" id="{{ field_id }}" name="{{ name }}"
+           value="{{ value }}" placeholder="{{ placeholder }}"
+           {% if error %}aria-invalid="true" aria-describedby="{{ field_id }}-error"{% endif %}>
+    {% if suffix %}<span class="dasa-input-group__addon">{{ suffix }}</span>{% endif %}
+  </div>
+  {% if help_text %}<p class="dasa-field__help">{{ help_text }}</p>{% endif %}
+  {% if error %}<p class="dasa-field__error" id="{{ field_id }}-error">{{ error }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro error_summary(title, errors, id="dasa-form-errors") -%}
+{% if errors %}
+<section class="dasa-form-error-summary" id="{{ id }}" role="alert" tabindex="-1" aria-labelledby="{{ id }}-title">
+  <h2 class="dasa-form-error-summary__title" id="{{ id }}-title">{{ title }}</h2>
+  <ul>
+    {% for error in errors %}
+      <li>{% if error.field_id %}<a href="#{{ error.field_id }}">{{ error.message }}</a>{% else %}{{ error.message }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{%- endmacro %}

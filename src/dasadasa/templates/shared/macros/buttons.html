@@ -1,9 +1,35 @@
-{% macro button(label, variant="primary", size="md", type="button", disabled=false, extra_class="") -%}
-<button
-    type="{{ type }}"
-    class="btn btn-{{ variant }}{% if size != 'md' %} btn-{{ size }}{% endif %} {{ extra_class }}"
-    {% if disabled %}disabled aria-disabled="true"{% endif %}
->
-    {{ label }}
+{% from "shared/macros/icons.html" import icon %}
+
+{% macro button(label, variant="primary", size="md", type="button", disabled=false, loading=false, icon_name="", block=false, extra_class="") -%}
+{% set variants = {
+  "primary": "dasa-btn--primary",
+  "secondary": "dasa-btn--secondary",
+  "outline": "dasa-btn--outline",
+  "ghost": "dasa-btn--ghost",
+  "danger": "dasa-btn--danger",
+  "link": "dasa-btn--link"
+} %}
+{% set sizes = {"sm": "dasa-btn--sm", "md": "", "lg": "dasa-btn--lg"} %}
+<button type="{{ type }}"
+        class="dasa-btn {{ variants.get(variant, variants.primary) }} {{ sizes.get(size, '') }}{% if block %} dasa-btn--block{% endif %} {{ extra_class }}"
+        {% if disabled or loading %}disabled aria-disabled="true"{% endif %}
+        {% if loading %}aria-busy="true"{% endif %}>
+  {% if loading %}
+    <span class="dasa-spinner dasa-spinner--sm dasa-btn__spinner" aria-hidden="true"></span>
+    <span class="dasa-visually-hidden">در حال پردازش</span>
+  {% elif icon_name %}
+    <span class="dasa-btn__icon">{{ icon(icon_name, "sm") }}</span>
+  {% endif %}
+  <span>{{ label }}</span>
+</button>
+{%- endmacro %}
+
+{% macro icon_button(label, icon_name, variant="default", size="md", disabled=false, extra_class="") -%}
+<button type="button"
+        class="dasa-icon-button{% if variant == 'bordered' %} dasa-icon-button--bordered{% elif variant == 'danger' %} dasa-icon-button--danger{% endif %} {{ extra_class }}"
+        aria-label="{{ label }}" title="{{ label }}"
+        {% if disabled %}disabled aria-disabled="true"{% endif %}
+        {% if size == "sm" %}style="width:2rem;height:2rem;min-width:2rem;min-height:2rem"{% elif size == "lg" %}style="width:3rem;height:3rem;min-width:3rem;min-height:3rem"{% endif %}>
+  {{ icon(icon_name) }}
 </button>
 {%- endmacro %}

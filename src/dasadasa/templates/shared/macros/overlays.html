@@ -1,0 +1,64 @@
+{% macro modal(id, title, description="", size="md", close_label="بستن", labelled_by="") -%}
+<div class="modal fade" id="{{ id }}" tabindex="-1" aria-labelledby="{{ labelled_by or id ~ '-title' }}" aria-hidden="true">
+  <div class="modal-dialog{% if size == 'sm' %} modal-sm{% elif size == 'lg' %} modal-lg{% elif size == 'xl' %} modal-xl{% endif %} modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="{{ labelled_by or id ~ '-title' }}">{{ title }}</h2>
+          {% if description %}<p class="dasa-field__help mb-0 mt-1">{{ description }}</p>{% endif %}
+        </div>
+        <button type="button" class="dasa-icon-button" data-bs-dismiss="modal" aria-label="{{ close_label }}">×</button>
+      </div>
+      <div class="modal-body">{{ caller("body") }}</div>
+      <div class="modal-footer">{{ caller("footer") }}</div>
+    </div>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro dropdown(id, label, icon_name="", variant="secondary", align="end", size="md") -%}
+<div class="dropdown">
+  <button class="dasa-btn{% if variant == 'primary' %} dasa-btn--primary{% elif variant == 'ghost' %} dasa-btn--ghost{% else %} dasa-btn--secondary{% endif %}{% if size == 'sm' %} dasa-btn--sm{% endif %}"
+          type="button" id="{{ id }}-trigger" data-bs-toggle="dropdown"
+          aria-expanded="false" aria-haspopup="true">
+    {% if icon_name %}<span aria-hidden="true">{{ icon_name }}</span>{% endif %}
+    {{ label }}
+    <span aria-hidden="true">⌄</span>
+  </button>
+  <div class="dropdown-menu{% if align == 'start' %} dropdown-menu-start{% else %} dropdown-menu-end{% endif %}"
+       aria-labelledby="{{ id }}-trigger">
+    {{ caller() }}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro tab_nav(id, tabs, active="") -%}
+<div class="dasa-tabs">
+  <ul class="nav nav-tabs" id="{{ id }}-tab-list" role="tablist">
+    {% for tab in tabs %}
+      {% set is_active = tab.id == (active or tabs[0].id) %}
+      <li class="nav-item" role="presentation">
+        <button class="nav-link{% if is_active %} active{% endif %}"
+                id="{{ id }}-tab-{{ tab.id }}" type="button" role="tab"
+                data-bs-toggle="tab" data-bs-target="#{{ id }}-pane-{{ tab.id }}"
+                aria-controls="{{ id }}-pane-{{ tab.id }}"
+                aria-selected="{{ 'true' if is_active else 'false' }}"
+                {% if not is_active %}tabindex="-1"{% endif %}>
+          {{ tab.label }}
+        </button>
+      </li>
+    {% endfor %}
+  </ul>
+  <div class="tab-content dasa-tabs__panes">
+    {{ caller() }}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro tab_pane(id, tab_id, active=false) -%}
+<div class="tab-pane fade{% if active %} show active{% endif %}"
+     id="{{ id }}-pane-{{ tab_id }}" role="tabpanel"
+     aria-labelledby="{{ id }}-tab-{{ tab_id }}" tabindex="0">
+  {{ caller() }}
+</div>
+{%- endmacro %}
