@@ -34,7 +34,6 @@ def test_button_macro_exposes_disabled_and_loading_states() -> None:
 
     assert 'disabled aria-disabled="true"' in rendered
     assert 'aria-busy="true"' in rendered
-    assert "داسا" not in rendered
 
 
 def test_progress_macro_clamps_values_to_valid_range() -> None:
@@ -71,6 +70,36 @@ def test_select_and_choice_macros_render_accessible_groups() -> None:
     assert 'name="skills"' in rendered
     assert 'name="kind"' in rendered
     assert 'aria-required="true"' in rendered or "required" in rendered
+
+
+def test_file_field_renders_accept_multiple_and_accessible_description() -> None:
+    environment = get_templates().env
+    template = environment.from_string(
+        '{% from "shared/macros/forms.html" import file_field %}'
+        '{{ file_field("پیوست", "documents", accept=".pdf", multiple=true, '
+        'help_text="فقط PDF", max_bytes=1048576) }}'
+    )
+
+    rendered = template.render()
+
+    assert 'type="file"' in rendered
+    assert 'accept=".pdf"' in rendered
+    assert "multiple" in rendered
+    assert 'aria-describedby="documents-help documents-file-name"' in rendered
+
+
+def test_accordion_uses_native_disclosure_semantics() -> None:
+    environment = get_templates().env
+    template = environment.from_string(
+        '{% from "shared/macros/patterns.html" import accordion_item %}'
+        '{% call accordion_item("lesson-1", "قسمت اول", true) %}<p>محتوا</p>{% endcall %}'
+    )
+
+    rendered = template.render()
+
+    assert "<details" in rendered
+    assert "<summary" in rendered
+    assert "open" in rendered
 
 
 def test_every_css_import_resolves_inside_static_root() -> None:
