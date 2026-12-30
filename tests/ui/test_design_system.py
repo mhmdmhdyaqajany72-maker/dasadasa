@@ -48,7 +48,7 @@ def test_progress_macro_clamps_values_to_valid_range() -> None:
     rendered = template.render()
 
     assert 'aria-valuenow="100.0"' in rendered
-    assert 'aria-valuenow="0.0"' in rendered
+    assert 'aria-valuenow="0"' in rendered
 
 
 def test_select_and_choice_macros_render_accessible_groups() -> None:

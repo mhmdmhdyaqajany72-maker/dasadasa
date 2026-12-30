@@ -14,7 +14,7 @@
       <section class="dasa-sidebar__group" aria-label="{{ group.label }}">
         {% if group.label %}<h2 class="dasa-sidebar__group-title">{{ group.label }}</h2>{% endif %}
         <ul class="dasa-sidebar__list">
-          {% for item in group.items | default([], true) %}
+          {% for item in group["items"] | default([], true) %}
             <li class="dasa-sidebar__list-item">
               {% if item.children is defined and item.children %}
                 <details class="dasa-sidebar__details" {% if item.active %}open{% endif %}>
