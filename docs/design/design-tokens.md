@@ -1,47 +1,14 @@
-# توکن‌های طراحی
+# Design Tokens
 
-## هدف
-توکن‌ها مقادیر مشترک طراحی را در یک محل نگه می‌دارند تا تغییر برند یا Theme به اصلاح پراکنده CSS نیاز نداشته باشد.
+تعریف رسمی توکن‌ها در [Foundation Design System](design-system/foundations.md) قرار دارد. فایل‌های پیاده‌سازی:
 
-## رنگ برند
-| Token | مقدار | کاربرد |
-|---|---|---|
-| --dasa-brand-primary | #009B77 | رنگ اصلی برند |
-| --dasa-brand-accent | #AA2704 | رنگ تأکیدی برند |
-| --dasa-brand-dark | #033635 | Navigation و سطح تیره |
-| --dasa-text-reference | #435350 | رنگ مرجع متن و عناصر خنثی |
+- `static/css/tokens/colors.css`: رنگ‌های برند.
+- `static/css/tokens/typography.css`: Font، اندازه، وزن و line-height.
+- `static/css/tokens/spacing.css`: مقیاس فاصله 4px.
+- `static/css/tokens/borders.css`: Border، Radius و ارتفاع کنترل.
+- `static/css/tokens/shadows.css`: Shadow و Focus Ring.
+- `static/css/tokens/z-index.css`: لایه‌های Overlay.
+- `static/css/tokens/motion.css`: duration و easing.
+- `static/css/themes/light.css` و `dark.css`: توکن‌های معنایی هر Theme.
 
-رنگ آجری به‌تنهایی به معنای Delete یا Error نیست. عملیات مخرب باید از Semantic Danger استفاده کند.
-
-## توکن‌های معنایی
-توکن‌های معنایی شامل متن اصلی، متن کم‌رنگ، سطح، سطح برجسته، پس‌زمینه صفحه، مرز، Focus، Success، Warning، Danger و Info هستند. مقادیر Light در themes/light.css و مقادیر Dark در themes/dark.css تعریف می‌شوند. Componentها فقط از Token معنایی استفاده کنند.
-
-## تایپوگرافی
-- خانواده اصلی: Vazirmatn.
-- Fallback: Tahoma و sans-serif.
-- اندازه پایه پیشنهادی: 1rem.
-- Line-height متن عادی: حدود 1.7.
-- وزن‌های فونت فقط در صورت وجود فایل متناظر بارگذاری شوند.
-- فایل فونت و مجوز آن در static/fonts/vazirmatn/ نگهداری می‌شود.
-
-## فاصله‌گذاری
-مقیاس پایه بر مضارب 4px است: 4، 8، 12، 16، 24، 32، 40 و 48. مقیاس باید از CSS Custom Properties یا مقیاس Bootstrap استفاده کند؛ مقادیر تصادفی جدید اضافه نشوند.
-
-## گوشه، خط و سایه
-- radius کوچک: 6px
-- radius متوسط: 10px
-- radius بزرگ: 16px
-- ضخامت Border معمول: 1px
-- سایه‌ها محدود، کم‌کنتراست و مخصوص لایه‌های شناور باشند.
-
-## ابعاد Layout
-Sidebar در دسکتاپ حدود 16rem و Context Panel حدود 18rem نقطه شروع طراحی هستند، نه الزام ثابت. عرض‌ها باید با CSS Custom Properties و Breakpoint تغییر کنند. Main Workspace باید فضای باقی‌مانده را مصرف کند.
-
-## لایه‌بندی
-توکن‌های Base، Sticky، Sidebar، Overlay، Modal و Toast برای جلوگیری از Z-index پراکنده تعریف شوند.
-
-## Theme
-از data-bs-theme="light" و data-bs-theme="dark" روی عنصر html استفاده می‌شود. توکن‌های سفارشی باید در هر دو Theme مقدار داشته باشند. رنگ‌های برند می‌توانند ثابت بمانند، ولی کنتراست متن روی آن‌ها باید جداگانه بررسی شود.
-
-## نگهداری
-تغییر Token باید در همین سند، CSS و در صورت اثر بصری در Component Catalog منعکس شود. استفاده مستقیم از Hex در فایل‌های Component ممنوع است، مگر در فایل تعریف Token یا مورد مستندشده.
+مقادیر برند با Theme عوض نمی‌شوند؛ مقدار Semantic مانند Primary، Surface، Text و Border با Theme نگاشت می‌شوند. Component نباید رنگ Hex مستقیم تعریف کند.
