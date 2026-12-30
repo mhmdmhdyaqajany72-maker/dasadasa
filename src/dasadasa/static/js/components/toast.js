@@ -1,30 +1,73 @@
-export function showToast(message, variant = "info") {
+const VALID_VARIANTS = new Set(["success", "warning", "danger", "info"]);
+const MAX_VISIBLE_TOASTS = 4;
+const DEFAULT_DURATION = 6000;
+
+function scheduleDismiss(toast, duration) {
+  const timer = window.setTimeout(() => dismissToast(toast), duration);
+  toast.dataset.dismissTimer = String(timer);
+}
+
+export function dismissToast(toast) {
+  if (!(toast instanceof HTMLElement)) return;
+  const timer = Number(toast.dataset.dismissTimer || 0);
+  if (timer) window.clearTimeout(timer);
+  toast.classList.remove("is-visible");
+  toast.addEventListener("transitionend", () => toast.remove(), { once: true });
+  window.setTimeout(() => toast.remove(), 300);
+}
+
+export function showToast(message, variant = "info", duration = DEFAULT_DURATION) {
   const container = document.querySelector("[data-toast-container]");
-  if (!container) return;
+  const text = String(message ?? "").trim();
+  if (!container || !text) return null;
 
-  const allowedVariants = new Set(["success", "warning", "danger", "info"]);
-  const safeVariant = allowedVariants.has(variant) ? variant : "info";
-
+  const safeVariant = VALID_VARIANTS.has(variant) ? variant : "info";
   const toast = document.createElement("div");
-  toast.className = "toast show";
+  toast.className = `dasa-toast dasa-toast--${safeVariant}`;
   toast.setAttribute("role", safeVariant === "danger" ? "alert" : "status");
-  toast.setAttribute("aria-live", safeVariant === "danger" ? "assertive" : "polite");
+  toast.setAttribute("aria-atomic", "true");
 
-  const body = document.createElement("div");
-  body.className = "toast-body";
-  body.textContent = String(message);
+  const body = document.createElement("p");
+  body.className = "dasa-toast__message";
+  body.textContent = text;
 
   const close = document.createElement("button");
   close.type = "button";
-  close.className = "btn-close ms-2";
-  close.setAttribute("aria-label", "بستن");
-  close.addEventListener("click", () => toast.remove());
+  close.className = "dasa-toast__close";
+  close.setAttribute("aria-label", "بستن پیام");
+  close.textContent = "×";
+  close.addEventListener("click", () => dismissToast(toast));
 
   toast.append(body, close);
   container.append(toast);
+
+  while (container.children.length > MAX_VISIBLE_TOASTS) {
+    dismissToast(container.firstElementChild);
+  }
+
+  requestAnimationFrame(() => toast.classList.add("is-visible"));
+  const timeout = Number.isFinite(duration) && duration > 0 ? duration : DEFAULT_DURATION;
+  scheduleDismiss(toast, safeVariant === "danger" ? Math.max(timeout, 8000) : timeout);
+
+  toast.addEventListener("mouseenter", () => {
+    const timer = Number(toast.dataset.dismissTimer || 0);
+    if (timer) window.clearTimeout(timer);
+  });
+
+  toast.addEventListener("mouseleave", () => {
+    scheduleDismiss(toast, 2000);
+  });
+
+  toast.addEventListener("focusin", () => {
+    const timer = Number(toast.dataset.dismissTimer || 0);
+    if (timer) window.clearTimeout(timer);
+  });
+
+  toast.addEventListener("focusout", () => scheduleDismiss(toast, 3000));
+  return toast;
 }
 
 document.addEventListener("dasa:toast", (event) => {
   const detail = event.detail || {};
-  showToast(detail.message || "", detail.variant || "info");
+  showToast(detail.message, detail.variant, detail.duration);
 });
