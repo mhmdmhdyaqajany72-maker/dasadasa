@@ -2,15 +2,16 @@
 {% block title %}{{ ui.page_title | default("فضای کاربری داسا") }}{% endblock %}
 {% block main_content %}
 {% set view = page | default({}, true) %}
+{% set items = view.get("items", []) %}
 <section class="dasa-module-page" data-dasa-surface="workspace">
   <header class="dasa-page-header">
-    <div><h1>{{ ui.page_title | default("فضای کاربری") }}</h1>{% if view.description %}<p>{{ view.description }}</p>{% endif %}</div>
+    <div><h1>{{ ui.page_title | default("فضای کاربری") }}</h1>{% if view.get("description") %}<p>{{ view.get("description") }}</p>{% endif %}</div>
     {% block page_actions %}{% endblock %}
   </header>
-  {% if view.items is defined and view.items %}
+  {% if items %}
   <div class="dasa-module-page__items">
-    {% for item in view.items %}
-    <article class="dasa-panel"><h2>{{ item.title | default("عنوان") }}</h2>{% if item.description %}<p>{{ item.description }}</p>{% endif %}</article>
+    {% for item in items %}
+    <article class="dasa-panel"><h2>{{ item.get("title", "عنوان") }}</h2>{% if item.get("description") %}<p>{{ item.get("description") }}</p>{% endif %}</article>
     {% endfor %}
   </div>
   {% else %}
