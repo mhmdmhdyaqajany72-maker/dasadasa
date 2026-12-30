@@ -13,11 +13,11 @@
 
 {% block body %}
 <div class="dasa-admin-shell{% if ui.context_panel.visible | default(false) %} dasa-admin-shell--with-context{% endif %}">
-    <header class="dasa-admin-topbar">
+    <div class="dasa-admin-topbar">
         {% block topbar %}
             {% include "shared/components/navigation/topbar.html" %}
         {% endblock %}
-    </header>
+    </div>
 
     {% block sidebar %}
         {% include "shared/components/navigation/sidebar.html" %}

@@ -26,14 +26,21 @@ function initializePasswordToggles(root = document) {
     button.dataset.dasaPasswordReady = "true";
 
     const inputId = button.dataset.dasaPasswordToggle;
-    const input = inputId ? root.getElementById?.(inputId) || root.querySelector(`#${CSS.escape(inputId)}`) : null;
+    const input = inputId
+      ? root.getElementById?.(inputId) || root.querySelector(`#${CSS.escape(inputId)}`)
+      : null;
     if (!(input instanceof HTMLInputElement)) return;
+
+    const eye = button.querySelector("[data-dasa-password-eye]");
+    const eyeOff = button.querySelector("[data-dasa-password-eye-off]");
 
     button.addEventListener("click", () => {
       const reveal = input.type === "password";
       input.type = reveal ? "text" : "password";
       button.setAttribute("aria-pressed", String(reveal));
       button.setAttribute("aria-label", reveal ? "پنهان کردن رمز عبور" : "نمایش رمز عبور");
+      if (eye) eye.hidden = reveal;
+      if (eyeOff) eyeOff.hidden = !reveal;
       input.focus();
     });
   });
