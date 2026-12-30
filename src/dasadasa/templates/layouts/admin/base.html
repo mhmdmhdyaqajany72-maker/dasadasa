@@ -10,3 +10,30 @@
 <script type="module" src="{{ url_for('static', path='js/entrypoints/admin.js') }}"></script>
 {% endblock %}
 {% block body_class %}dasa-admin{% endblock %}
+
+{% block body %}
+<div class="dasa-admin-shell{% if ui.context_panel.visible | default(false) %} dasa-admin-shell--with-context{% endif %}">
+    <header class="dasa-admin-topbar">
+        {% block topbar %}
+            {% include "shared/components/navigation/topbar.html" %}
+        {% endblock %}
+    </header>
+
+    {% block sidebar %}
+        {% include "shared/components/navigation/sidebar.html" %}
+    {% endblock %}
+
+    <div class="dasa-admin-main">
+        <main class="dasa-workspace-content" id="main-content">
+            {% block page_header %}{% endblock %}
+            {% block main_content %}{% endblock %}
+        </main>
+    </div>
+
+    {% block context_panel %}
+        {% if ui.context_panel.visible | default(false) %}
+            {% include "shared/components/navigation/context_panel.html" %}
+        {% endif %}
+    {% endblock %}
+</div>
+{% endblock %}
