@@ -1,0 +1,50 @@
+name: UI Design System Checks
+
+on:
+  pull_request:
+    paths:
+      - "src/dasadasa/templates/**"
+      - "src/dasadasa/static/**"
+      - "src/dasadasa/app/web/**"
+      - "tests/ui/**"
+      - "pyproject.toml"
+      - ".github/workflows/ui-design-system.yml"
+  push:
+    branches:
+      - feature/design-system-core
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ui-design-system-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ui:
+    name: Template, asset and preview tests
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: test
+      APP_DEBUG: "true"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install project dependencies
+        run: uv sync --all-groups
+
+      - name: Ruff lint
+        run: uv run ruff check src/dasadasa/app/web/preview tests/ui
+
+      - name: Ruff format check
+        run: uv run ruff format --check src/dasadasa/app/web/preview tests/ui
+
+      - name: Compile all Jinja templates and test UI contracts
+        run: uv run pytest tests/ui -q
