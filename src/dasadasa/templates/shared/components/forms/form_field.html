@@ -1,13 +1,4 @@
-{# Generic wrapper for custom or composite controls. The control must reference field_id-help/error in aria-describedby. #}
-<div class="dasa-field{% if class_name %} {{ class_name }}{% endif %}">
-  {% if label %}
-    <label class="dasa-field__label" for="{{ field_id }}">
-      <span>{{ label }}</span>
-      {% if required %}<span class="dasa-field__required" aria-hidden="true">*</span>{% endif %}
-      {% if optional %}<span class="dasa-field__optional">اختیاری</span>{% endif %}
-    </label>
-  {% endif %}
-  <div class="dasa-field__control">{% block field_control %}{% endblock %}</div>
-  {% if help_text %}<p class="dasa-field__help" id="{{ field_id }}-help">{{ help_text }}</p>{% endif %}
-  {% if error %}<p class="dasa-field__error" id="{{ field_id }}-error">{{ error }}</p>{% endif %}
-</div>
+{% from "shared/macros/forms.html" import form_field %}
+{% call form_field(field_id, label | default(""), required | default(false), optional | default(false), help_text | default(""), error | default(""), class_name | default("")) %}
+  {% block field_control %}{% endblock %}
+{% endcall %}
