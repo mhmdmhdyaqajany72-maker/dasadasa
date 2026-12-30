@@ -1,4 +1,5 @@
 """Synthetic dashboard data used only by local/test UI previews."""
+
 from typing import TypedDict
 
 

@@ -1,4 +1,6 @@
 """Synthetic project and milestone fixtures for UI development."""
+
+
 def get_projects_preview() -> list[dict[str, object]]:
     return [
         {

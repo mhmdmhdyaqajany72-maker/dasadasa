@@ -1,0 +1,2 @@
+{% from "shared/macros/buttons.html" import button %}
+{{ button(label, variant | default("primary"), size | default("md"), type | default("button"), disabled | default(false), loading | default(false), icon_name | default(""), block | default(false), extra_class | default("")) }}

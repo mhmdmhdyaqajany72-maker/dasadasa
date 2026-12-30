@@ -1,0 +1,8 @@
+{% macro render_popover(label, title, content, placement="auto", variant="outline") -%}
+<button type="button" class="dasa-btn{% if variant == 'primary' %} dasa-btn--primary{% elif variant == 'secondary' %} dasa-btn--secondary{% else %} dasa-btn--outline{% endif %}"
+        data-bs-toggle="popover" data-bs-trigger="click"
+        data-bs-placement="{{ placement }}" data-bs-title="{{ title }}"
+        data-bs-content="{{ content }}">
+  {{ label }}
+</button>
+{%- endmacro %}

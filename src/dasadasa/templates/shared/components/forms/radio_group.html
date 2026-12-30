@@ -1,0 +1,2 @@
+{% from "shared/macros/forms.html" import radio_group %}
+{{ radio_group(label, name, options, id | default(""), selected | default(""), description | default(""), error | default(""), required | default(false), disabled | default(false)) }}

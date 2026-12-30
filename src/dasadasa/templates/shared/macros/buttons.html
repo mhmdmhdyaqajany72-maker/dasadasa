@@ -1,9 +1,46 @@
-{% macro button(label, variant="primary", size="md", type="button", disabled=false, extra_class="") -%}
-<button
-    type="{{ type }}"
-    class="btn btn-{{ variant }}{% if size != 'md' %} btn-{{ size }}{% endif %} {{ extra_class }}"
-    {% if disabled %}disabled aria-disabled="true"{% endif %}
->
-    {{ label }}
+{% from "shared/macros/icons.html" import icon %}
+
+{% macro button(label, variant="primary", size="md", type="button", disabled=false, loading=false, icon_name="", block=false, extra_class="") -%}
+{% set variants = {
+  "primary": "dasa-btn--primary",
+  "secondary": "dasa-btn--secondary",
+  "outline": "dasa-btn--outline",
+  "ghost": "dasa-btn--ghost",
+  "danger": "dasa-btn--danger",
+  "success": "dasa-btn--success",
+  "warning": "dasa-btn--warning",
+  "info": "dasa-btn--info",
+  "link": "dasa-btn--link"
+} %}
+{% set sizes = {"sm": "dasa-btn--sm", "md": "", "lg": "dasa-btn--lg"} %}
+<button type="{{ type }}" class="dasa-btn {{ variants.get(variant, variants.primary) }} {{ sizes.get(size, '') }}{% if block %} dasa-btn--block{% endif %} {{ extra_class }}"
+        {% if disabled or loading %}disabled aria-disabled="true"{% endif %}
+        {% if loading %}aria-busy="true"{% endif %}>
+  {% if loading %}<span class="dasa-spinner dasa-spinner--sm dasa-btn__spinner" aria-hidden="true"></span>
+  {% elif icon_name %}<span class="dasa-btn__icon">{{ icon(icon_name, "sm") }}</span>{% endif %}
+  <span>{{ label }}</span>
+</button>
+{%- endmacro %}
+
+{% macro link_button(label, href, variant="primary", size="md", icon_name="", disabled=false, extra_class="") -%}
+{% set variants = {"primary":"dasa-btn--primary","secondary":"dasa-btn--secondary","outline":"dasa-btn--outline","ghost":"dasa-btn--ghost","link":"dasa-btn--link"} %}
+{% set sizes = {"sm":"dasa-btn--sm","md":"","lg":"dasa-btn--lg"} %}
+{% if disabled %}
+  <span class="dasa-btn {{ variants.get(variant, variants.primary) }} {{ sizes.get(size, '') }} {{ extra_class }}" aria-disabled="true">
+    {% if icon_name %}{{ icon(icon_name, "sm") }}{% endif %}<span>{{ label }}</span>
+  </span>
+{% else %}
+  <a class="dasa-btn {{ variants.get(variant, variants.primary) }} {{ sizes.get(size, '') }} {{ extra_class }}" href="{{ href }}">
+    {% if icon_name %}{{ icon(icon_name, "sm") }}{% endif %}<span>{{ label }}</span>
+  </a>
+{% endif %}
+{%- endmacro %}
+
+{% macro icon_button(label, icon_name, variant="default", size="md", disabled=false, extra_class="") -%}
+<button type="button" class="dasa-icon-button{% if variant == 'bordered' %} dasa-icon-button--bordered{% elif variant == 'danger' %} dasa-icon-button--danger{% endif %} {{ extra_class }}"
+        aria-label="{{ label }}" title="{{ label }}"
+        {% if disabled %}disabled aria-disabled="true"{% endif %}
+        {% if size == "sm" %}data-size="sm"{% elif size == "lg" %}data-size="lg"{% endif %}>
+  {{ icon(icon_name) }}
 </button>
 {%- endmacro %}

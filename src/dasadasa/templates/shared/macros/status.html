@@ -1,0 +1,43 @@
+{% from "shared/macros/icons.html" import icon %}
+{% macro badge(label, variant="neutral", size="md", dot=false, extra_class="") -%}
+{% set variants = ["primary", "success", "warning", "danger", "info", "neutral", "secondary"] %}
+<span class="dasa-badge dasa-badge--{{ variant if variant in variants else 'neutral' }}{% if size == 'sm' %} dasa-badge--sm{% endif %} {{ extra_class }}">{% if dot %}<span aria-hidden="true">•</span>{% endif %}{{ label }}</span>
+{%- endmacro %}
+{% macro alert(message="", variant="info", title="", dismissible=false, icon_name="", id="") -%}
+{% set variants = ["success", "warning", "danger", "info", "neutral"] %}
+{% set icon_names = {"success": "check-circle", "warning": "alert-triangle", "danger": "alert-circle", "info": "info", "neutral": "info"} %}
+<div{% if id %} id="{{ id }}"{% endif %} class="dasa-alert dasa-alert--{{ variant if variant in variants else 'info' }}" role="{{ 'alert' if variant == 'danger' else 'status' }}">
+  <span class="dasa-alert__icon" aria-hidden="true">{{ icon(icon_name or icon_names.get(variant, "info")) }}</span>
+  <div class="dasa-alert__content">{% if title %}<p class="dasa-alert__title">{{ title }}</p>{% endif %}<div class="dasa-alert__message">{{ caller() if caller is defined else message }}</div></div>
+  {% if dismissible %}<button type="button" class="dasa-icon-button" data-dasa-dismiss aria-label="بستن پیام">×</button>{% endif %}
+</div>
+{%- endmacro %}
+{% macro card(title="", description="", variant="default", footer_text="") -%}
+{% set header_content = caller("header") if caller is defined else "" %}
+{% set body_content = caller("body") if caller is defined else "" %}
+{% set footer_content = caller("footer") if caller is defined else "" %}
+<article class="dasa-card{% if variant == 'raised' %} dasa-card--raised{% elif variant == 'interactive' %} dasa-card--interactive{% endif %}">
+  {% if title or description or header_content %}<header class="dasa-card__header"><div>{% if title %}<h2 class="dasa-card__title">{{ title }}</h2>{% endif %}{% if description %}<p class="dasa-card__description">{{ description }}</p>{% endif %}</div>{{ header_content }}</header>{% endif %}
+  <div class="dasa-card__body">{{ body_content }}</div>
+  {% if footer_text or footer_content %}<footer class="dasa-card__footer">{{ footer_text }}{{ footer_content }}</footer>{% endif %}
+</article>
+{%- endmacro %}
+{% macro progress(value, label="", show_value=true, variant="primary", max=100) -%}
+{% set requested_max = max | float(100) %}
+{% set safe_max = requested_max if requested_max > 0 else 100 %}
+{% set numeric_value = value | float(0) %}
+{% set safe_value = [0, [numeric_value, safe_max] | min] | max %}
+<div class="dasa-progress{% if variant in ['success', 'warning', 'danger'] %} dasa-progress--{{ variant }}{% endif %}">
+  {% if label or show_value %}<div class="dasa-progress__header">{% if label %}<span>{{ label }}</span>{% endif %}{% if show_value %}<span class="dasa-text-numeric">{{ ((safe_value / safe_max) * 100) | round | int }}٪</span>{% endif %}</div>{% endif %}
+  <div class="dasa-progress__track" role="progressbar" aria-label="{{ label or 'میزان پیشرفت' }}" aria-valuemin="0" aria-valuemax="{{ safe_max }}" aria-valuenow="{{ safe_value }}"><div class="dasa-progress__bar" style="width: {{ ((safe_value / safe_max) * 100) | round(2) }}%"></div></div>
+</div>
+{%- endmacro %}
+{% macro avatar(name="", src="", size="md", alt="") -%}
+<span class="dasa-avatar{% if size == 'sm' %} dasa-avatar--sm{% elif size == 'lg' %} dasa-avatar--lg{% endif %}">{% if src %}<img src="{{ src }}" alt="{{ alt or name }}" loading="lazy">{% else %}<span aria-hidden="true">{{ name[:1] if name else "؟" }}</span><span class="dasa-visually-hidden">{{ alt or name or "کاربر" }}</span>{% endif %}</span>
+{%- endmacro %}
+{% macro spinner(label="در حال بارگذاری", size="md") -%}
+<span class="dasa-spinner{% if size == 'sm' %} dasa-spinner--sm{% elif size == 'lg' %} dasa-spinner--lg{% endif %}" role="status" aria-label="{{ label }}"></span>
+{%- endmacro %}
+{% macro empty_state(title, description="", action_label="", action_url="", icon_name="info") -%}
+<section class="dasa-empty-state" role="status"><span class="dasa-empty-state__icon" aria-hidden="true">{{ icon(icon_name, "lg") }}</span><h2 class="dasa-empty-state__title">{{ title }}</h2>{% if description %}<p class="dasa-empty-state__description">{{ description }}</p>{% endif %}{% if action_label and action_url %}<a class="dasa-btn dasa-btn--primary" href="{{ action_url }}">{{ action_label }}</a>{% endif %}</section>
+{%- endmacro %}

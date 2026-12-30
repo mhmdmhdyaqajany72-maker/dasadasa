@@ -1,0 +1,214 @@
+{% extends "layouts/admin/base.html" %}
+{% from "shared/macros/icons.html" import icon %}
+{% from "shared/macros/buttons.html" import button, icon_button %}
+{% from "shared/macros/forms.html" import input_field, password_field, textarea_field, select_field, checkbox_field, radio_group, switch_field, input_group, error_summary %}
+{% from "shared/macros/status.html" import badge, alert, card, progress, avatar, spinner, empty_state %}
+{% from "shared/macros/overlays.html" import modal, dropdown, tab_nav, tab_pane %}
+{% from "shared/macros/tables.html" import data_table, pagination %}
+{% from "shared/macros/divider.html" import divider %}
+
+{% block title %}کتابخانه طراحی داسا | Preview{% endblock %}
+{% block main_content %}
+<div class="dasa-design-showcase" data-dasa-page="design-system">
+  <header class="dasa-design-showcase__hero">
+    <div>
+      <p class="dasa-eyebrow">Design System / Foundation</p>
+      <h1>کتابخانه طراحی داسا</h1>
+      <p>کامپوننت‌های پایه، قراردادهای بصری و حالت‌های تعاملی رابط کاربری.</p>
+    </div>
+    {{ badge("محیط نمایشی", "info") }}
+  </header>
+
+  <section class="dasa-design-section" aria-labelledby="ds-foundation">
+    <div class="dasa-design-section__header">
+      <div><h2 id="ds-foundation">۱. Foundation و رنگ‌ها</h2><p>توکن‌های برند و رنگ‌های معنایی در تم روشن/تاریک.</p></div>
+      <span class="dasa-design-section__id">FND</span>
+    </div>
+    <div class="dasa-design-grid dasa-design-grid--colors">
+      <article class="dasa-design-swatch"><span style="background:var(--dasa-brand-primary)"></span><strong>Brand Primary</strong><code>#009B77</code></article>
+      <article class="dasa-design-swatch"><span style="background:var(--dasa-brand-accent)"></span><strong>Brand Accent</strong><code>#AA2704</code></article>
+      <article class="dasa-design-swatch"><span style="background:var(--dasa-brand-dark)"></span><strong>Navigation Dark</strong><code>#033635</code></article>
+      <article class="dasa-design-swatch"><span style="background:var(--dasa-text-reference)"></span><strong>Text Reference</strong><code>#435350</code></article>
+      <article class="dasa-design-swatch"><span style="background:var(--dasa-color-success)"></span><strong>Success</strong><code>Semantic</code></article>
+      <article class="dasa-design-swatch"><span style="background:var(--dasa-color-warning)"></span><strong>Warning</strong><code>Semantic</code></article>
+      <article class="dasa-design-swatch"><span style="background:var(--dasa-color-danger)"></span><strong>Danger</strong><code>Semantic</code></article>
+      <article class="dasa-design-swatch"><span style="background:var(--dasa-color-info)"></span><strong>Info</strong><code>Semantic</code></article>
+    </div>
+    <div class="dasa-design-token-strip">
+      <div><small>Typography</small><strong>Vazirmatn / فارسی</strong></div>
+      <div><small>Body Size</small><strong>16px</strong></div>
+      <div><small>Spacing Base</small><strong>4px</strong></div>
+      <div><small>Border Radius</small><strong>6 / 10 / 16px</strong></div>
+      <div><small>Theme</small><strong>Light / Dark</strong></div>
+    </div>
+  </section>
+
+  <section class="dasa-design-section" aria-labelledby="ds-buttons">
+    <div class="dasa-design-section__header"><div><h2 id="ds-buttons">۲. دکمه‌ها و عملیات</h2><p>Variant، اندازه، آیکون، Disabled و Loading.</p></div><span class="dasa-design-section__id">ACT</span></div>
+    <div class="dasa-design-surface">
+      <div class="dasa-design-row">
+        {{ button("عملیات اصلی", "primary") }}
+        {{ button("ثانویه", "secondary") }}
+        {{ button("Outline", "outline") }}
+        {{ button("Ghost", "ghost") }}
+        {{ button("عملیات مخرب", "danger") }}
+        {{ button("پیوند", "link") }}
+      </div>
+      <div class="dasa-design-row">
+        {{ button("کوچک", "primary", "sm") }}
+        {{ button("متوسط", "primary", "md") }}
+        {{ button("بزرگ", "primary", "lg") }}
+        {{ button("ذخیره", "primary", "md", "button", false, false, "check") }}
+        {{ button("در حال ذخیره", "primary", "md", "button", false, true) }}
+        {{ button("غیرفعال", "primary", "md", "button", true) }}
+      </div>
+      <div class="dasa-design-row">
+        {{ icon_button("جست‌وجو", "search") }}
+        {{ icon_button("ویرایش", "edit", "bordered") }}
+        {{ icon_button("حذف", "trash", "danger") }}
+        <div class="dasa-button-group">
+          {{ button("ثبت", "primary") }}
+          {{ button("گزینه‌های بیشتر", "secondary") }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dasa-design-section" aria-labelledby="ds-forms">
+    <div class="dasa-design-section__header"><div><h2 id="ds-forms">۳. ورودی‌ها و فرم‌ها</h2><p>Label، راهنما، خطا، حالت ضروری، ورودی‌های ترکیبی و کنترل‌های انتخاب.</p></div><span class="dasa-design-section__id">INP / FRM</span></div>
+    <div class="dasa-design-surface">
+      <div class="dasa-form__grid">
+        {{ input_field("نام و نام خانوادگی", "full_name", placeholder="نام را وارد کنید", required=true, help_text="این فیلد برای پروفایل کاربر استفاده می‌شود.") }}
+        {{ input_field("ایمیل", "email", input_type="email", placeholder="name@example.com", required=true, autocomplete="email") }}
+        {{ password_field("رمز عبور", "password_demo", placeholder="حداقل ۸ نویسه", help_text="نمونه کنترل نمایش/پنهان‌سازی رمز.") }}
+        {{ input_field("ظرفیت مسابقه", "capacity", input_type="number", value="100", min=1, max=5000) }}
+        {{ input_field("جست‌وجو", "search_demo", input_type="search", placeholder="جست‌وجو در پروژه‌ها") }}
+        {{ select_field("حوزه فعالیت", "area", demo_options, placeholder="یک حوزه انتخاب کنید") }}
+      </div>
+      {{ textarea_field("توضیحات پروژه", "description", placeholder="شرح کوتاهی از پروژه...", help_text="حداکثر ۳۰۰ نویسه در این نمونه.", maxlength=300, show_count=true, rows=4) }}
+      {{ input_group("price_demo", label="مبلغ پیشنهادی", prefix="ریال", suffix="IRR", placeholder="۰") }}
+      <div class="dasa-design-grid dasa-design-grid--two">
+        <div class="dasa-stack">
+          <strong>Checkbox</strong>
+          {{ checkbox_field("قوانین را مطالعه کرده‌ام", "terms_demo", checked=true) }}
+          {{ checkbox_field("دریافت اعلان‌های ایمیلی", "email_notice_demo", description="این گزینه صرفاً نمونه نمایشی است.") }}
+        </div>
+        <div class="dasa-stack">
+          <strong>Radio Group</strong>
+          {{ radio_group("نوع سازمان", "org_type_demo", [{"value":"person","label":"شخص حقیقی"},{"value":"company","label":"شخص حقوقی"}], selected="company") }}
+        </div>
+      </div>
+      <div class="dasa-stack">
+        <strong>Switch</strong>
+        {{ switch_field("فعال‌سازی اعلان‌ها", "notification_demo", checked=true, description="کنترل وضعیت روشن/خاموش.") }}
+      </div>
+      <div class="dasa-design-grid dasa-design-grid--two">
+        <div>{{ input_field("فیلد دارای خطا", "invalid_demo", value="مقدار نامعتبر", error="فرمت واردشده معتبر نیست.") }}</div>
+        <div>{{ input_field("فیلد غیرفعال", "disabled_demo", value="مقدار قفل‌شده", disabled=true, help_text="این ورودی قابل ویرایش نیست.") }}</div>
+      </div>
+      {{ error_summary("فرم دارای خطاست", [{"field_id":"invalid_demo","message":"فرمت واردشده معتبر نیست."},{"message":"یک فیلد دیگر نیز باید بررسی شود."}], "ds-demo-errors") }}
+    </div>
+  </section>
+
+  <section class="dasa-design-section" aria-labelledby="ds-badges-cards">
+    <div class="dasa-design-section__header"><div><h2 id="ds-badges-cards">۴. Badge، Card و نمایش داده</h2><p>وضعیت‌ها باید متن و رنگ معنایی داشته باشند.</p></div><span class="dasa-design-section__id">DSP</span></div>
+    <div class="dasa-design-surface">
+      <div class="dasa-design-row">
+        {{ badge("اصلی", "primary") }}
+        {{ badge("موفق", "success", dot=true) }}
+        {{ badge("در انتظار بررسی", "warning", dot=true) }}
+        {{ badge("رد شده", "danger", dot=true) }}
+        {{ badge("اطلاع‌رسانی", "info") }}
+        {{ badge("پیش‌نویس", "neutral") }}
+        {{ badge("کوچک", "secondary", "sm") }}
+      </div>
+      <div class="dasa-design-grid dasa-design-grid--two">
+        {% call(slot) card("کارت نمونه", "قابل استفاده در داشبورد و صفحات فهرست", "raised") %}
+          {% if slot == "body" %}
+            <div class="dasa-inline">{{ avatar("کاربر نمونه", size="lg") }}<div><strong>کاربر نمونه</strong><p class="dasa-field__help">عضو پروژه از ۱۴۰۵/۰۱/۰۱</p></div></div>
+            {{ progress(65, "پیشرفت فعالیت", true) }}
+          {% elif slot == "footer" %}
+            <div class="dasa-inline">{{ badge("فعال", "success") }}<a href="#card-detail">مشاهده جزئیات</a></div>
+          {% endif %}
+        {% endcall %}
+        <article class="dasa-card">
+          <header class="dasa-card__header"><div><h3 class="dasa-card__title">کارت Metric</h3><p class="dasa-card__description">نمایش خلاصه آماری</p></div>{{ icon("activity") }}</header>
+          <div class="dasa-card__body"><strong class="dasa-showcase-metric">۱۲۸</strong><p class="dasa-field__help">مورد ثبت‌شده در این داده نمونه</p></div>
+        </article>
+      </div>
+      <div class="dasa-design-row">{{ avatar("سارا", size="sm") }}{{ avatar("محمد") }}{{ avatar("مریم", size="lg") }}</div>
+      {{ divider("جداکننده بخش") }}
+      {{ progress(72, "پیشرفت دوره", true) }}
+    </div>
+  </section>
+
+  <section class="dasa-design-section" aria-labelledby="ds-feedback">
+    <div class="dasa-design-section__header"><div><h2 id="ds-feedback">۵. بازخورد، Alert و وضعیت بارگذاری</h2><p>پیام موفقیت، هشدار، خطا، Loading و Empty State.</p></div><span class="dasa-design-section__id">FDB</span></div>
+    <div class="dasa-design-surface dasa-stack">
+      {{ alert("اطلاعات با موفقیت ذخیره شد.", "success", "عملیات موفق", true) }}
+      {{ alert("این اقدام تا پایان بررسی نهایی قابل برگشت نیست.", "warning", "توجه") }}
+      {{ alert("امکان ثبت درخواست وجود ندارد؛ فیلدهای علامت‌گذاری‌شده را بررسی کنید.", "danger", "خطا") }}
+      {{ alert("برای مشاهده محتوای کامل دوره باید حق دسترسی معتبر داشته باشید.", "info", "راهنما") }}
+      <div class="dasa-design-row">{{ spinner("در حال بارگذاری", "sm") }}{{ spinner("در حال پردازش") }}{{ spinner("در حال دریافت داده", "lg") }}</div>
+      <div class="dasa-design-grid dasa-design-grid--two">
+        <div class="dasa-stack"><strong>Skeleton</strong><span class="dasa-skeleton dasa-skeleton--title"></span><span class="dasa-skeleton dasa-skeleton--text"></span><span class="dasa-skeleton dasa-skeleton--text"></span></div>
+        {{ empty_state("هنوز پروژه‌ای ندارید", "بعد از ایجاد یا عضویت در پروژه، اطلاعات آن در این بخش نمایش داده می‌شود.", "تعریف پروژه", "#create-project", "folder") }}
+      </div>
+      <div class="dasa-design-row">
+        <button type="button" class="dasa-btn dasa-btn--success" data-dasa-toast-demo="success">نمایش Toast موفقیت</button>
+        <button type="button" class="dasa-btn dasa-btn--secondary" data-dasa-toast-demo="info">نمایش Toast اطلاع‌رسانی</button>
+        <button type="button" class="dasa-btn dasa-btn--danger" data-dasa-toast-demo="danger">نمایش Toast خطا</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="dasa-design-section" aria-labelledby="ds-navigation">
+    <div class="dasa-design-section__header"><div><h2 id="ds-navigation">۶. منوها، Tabs و Navigation</h2><p>Dropdown، Breadcrumb، منوهای کناری و پنل‌های زمینه‌ای از اجزای پوسته هستند.</p></div><span class="dasa-design-section__id">NAV / OVL</span></div>
+    <div class="dasa-design-surface">
+      <div class="dasa-design-row">
+        {% call dropdown("demo-actions", "عملیات", "more-horizontal") %}
+          <a class="dropdown-item" href="#edit">ویرایش</a>
+          <a class="dropdown-item" href="#duplicate">ایجاد نسخه</a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item text-danger" href="#delete">حذف</a>
+        {% endcall %}
+        <button type="button" class="dasa-btn dasa-btn--secondary" data-bs-toggle="modal" data-bs-target="#ds-demo-modal">باز کردن Modal</button>
+        <button type="button" class="dasa-btn dasa-btn--outline" data-bs-toggle="tooltip" data-bs-title="توضیح کوتاه برای این عملیات">Tooltip</button>
+        <button type="button" class="dasa-btn dasa-btn--outline" data-bs-toggle="popover" data-bs-title="راهنمای بیشتر" data-bs-content="محتوای کوتاه و غیرحساس در Popover نمایش داده می‌شود.">Popover</button>
+      </div>
+      {% call tab_nav("ds-demo-tabs", demo_tabs, "overview") %}
+        {% call tab_pane("ds-demo-tabs", "overview", true) %}<p>نمای کلی اطلاعات و شاخص‌های مهم این موجودیت.</p>{% endcall %}
+        {% call tab_pane("ds-demo-tabs", "details") %}<p>جزئیات کامل‌تر در این تب نمایش داده می‌شود.</p>{% endcall %}
+        {% call tab_pane("ds-demo-tabs", "history") %}<p>تاریخچه تغییرات و رویدادهای موجودیت.</p>{% endcall %}
+      {% endcall %}
+      {% call(slot) modal("ds-demo-modal", "تأیید عملیات", "این پنجره فقط برای نمایش رفتار Modal است.", "md") %}
+        {% if slot == "body" %}<p>آیا می‌خواهید عملیات نمونه را ادامه دهید؟</p>{% endif %}
+        {% if slot == "footer" %}
+          <button type="button" class="dasa-btn dasa-btn--secondary" data-bs-dismiss="modal">انصراف</button>
+          <button type="button" class="dasa-btn dasa-btn--primary" data-bs-dismiss="modal">تأیید نمونه</button>
+        {% endif %}
+      {% endcall %}
+    </div>
+  </section>
+
+  <section class="dasa-design-section" aria-labelledby="ds-tables">
+    <div class="dasa-design-section__header"><div><h2 id="ds-tables">۷. جدول و صفحه‌بندی</h2><p>جدول پایه؛ مرتب‌سازی و صفحه‌بندی داده‌های واقعی در آینده توسط Backend انجام می‌شود.</p></div><span class="dasa-design-section__id">TBL</span></div>
+    <div class="dasa-design-surface">
+      {% call(slot) data_table("ds-demo-table", "جدول نمونه کاربران", true, "comfortable", true) %}
+        {% if slot == "head" %}
+          <th scope="col">کاربر</th><th scope="col">نقش</th><th scope="col">وضعیت</th><th scope="col">عملیات</th>
+        {% elif slot == "body" %}
+          <tr><th scope="row">سارا رضایی</th><td>مدیر پروژه</td><td>{{ badge("فعال", "success") }}</td><td><button class="dasa-icon-button" type="button" aria-label="ویرایش سارا">{{ icon("edit") }}</button></td></tr>
+          <tr><th scope="row">محمد احمدی</th><td>مشارکت‌کننده</td><td>{{ badge("در انتظار", "warning") }}</td><td><button class="dasa-icon-button" type="button" aria-label="ویرایش محمد">{{ icon("edit") }}</button></td></tr>
+          <tr><th scope="row">مریم کریمی</th><td>ناظر</td><td>{{ badge("غیرفعال", "neutral") }}</td><td><button class="dasa-icon-button" type="button" aria-label="ویرایش مریم">{{ icon("edit") }}</button></td></tr>
+        {% endif %}
+      {% endcall %}
+      {{ pagination(demo_pages, "#previous", "#next") }}
+    </div>
+  </section>
+
+  <footer class="dasa-design-showcase__footer">
+    <p>این صفحه برای بررسی بصری Design System است. داده‌ها ساختگی‌اند و هیچ عملیات تجاری یا تغییردهنده‌ای انجام نمی‌شود.</p>
+  </footer>
+</div>
+{% endblock %}

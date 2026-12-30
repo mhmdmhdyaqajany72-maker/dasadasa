@@ -1,4 +1,6 @@
 """Synthetic competition fixtures for interface prototyping."""
+
+
 def get_competitions_preview() -> list[dict[str, object]]:
     return [
         {

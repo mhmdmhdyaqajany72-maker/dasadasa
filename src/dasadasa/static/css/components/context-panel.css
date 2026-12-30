@@ -1,46 +1,90 @@
 .dasa-context-panel {
-  flex: 0 0 18rem;
+  display: flex;
+  min-width: 0;
   width: 18rem;
   min-height: 0;
+  flex: 0 0 18rem;
+  flex-direction: column;
   padding: var(--dasa-space-4);
   border-inline-start: var(--dasa-border-width) solid var(--dasa-color-border);
   background: var(--dasa-color-surface);
+  color: var(--dasa-color-text);
 }
 
 .dasa-context-panel__header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--dasa-space-2);
   padding-block-end: var(--dasa-space-3);
   border-block-end: var(--dasa-border-width) solid var(--dasa-color-border);
 }
 
+.dasa-context-panel__header h2 {
+  margin: 0;
+  font-size: var(--dasa-font-size-base);
+}
+
+.dasa-context-panel__description {
+  margin: var(--dasa-space-1) 0 0;
+  color: var(--dasa-color-text-muted);
+  font-size: var(--dasa-font-size-xs);
+}
+
 .dasa-context-panel__body {
   display: grid;
+  align-content: start;
   gap: var(--dasa-space-3);
+  overflow-y: auto;
   padding-block-start: var(--dasa-space-3);
 }
 
 .dasa-context-panel__item {
   display: grid;
   gap: var(--dasa-space-1);
+  padding-block: var(--dasa-space-2);
+}
+
+.dasa-context-panel__label {
+  color: var(--dasa-color-text-muted);
+  font-size: var(--dasa-font-size-xs);
+}
+
+.dasa-context-panel__item strong {
+  color: var(--dasa-color-text-strong);
+  font-size: var(--dasa-font-size-sm);
+}
+
+.dasa-context-panel__item a {
+  font-size: var(--dasa-font-size-sm);
+}
+
+.dasa-drawer-backdrop--context {
+  z-index: calc(var(--dasa-z-drawer-backdrop) + 1);
 }
 
 @media (max-width: 991.98px) {
   .dasa-context-panel {
     position: fixed;
-    z-index: var(--dasa-z-overlay);
+    z-index: var(--dasa-z-drawer);
     inset-block: 0;
     inset-inline-start: 0;
-    width: min(88vw, 22rem);
+    width: min(88vw, 23rem);
+    height: 100dvh;
     overflow-y: auto;
-    box-shadow: var(--dasa-shadow-md);
+    border: 0;
+    box-shadow: var(--dasa-shadow-lg);
     transform: translateX(-105%);
-    transition: transform 180ms ease;
+    transition: transform var(--dasa-motion-normal) var(--dasa-ease-standard);
   }
 
-  .dasa-context-panel.is-open {
-    transform: translateX(0);
+  .dasa-context-panel.is-open { transform: translateX(0); }
+  body.dasa-has-open-drawer { overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dasa-context-panel,
+  .dasa-drawer-backdrop {
+    transition: none;
   }
 }

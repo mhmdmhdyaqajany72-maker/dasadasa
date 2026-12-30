@@ -12,12 +12,34 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--dasa-color-text);
-  font-weight: var(--dasa-font-weight-bold);
-  line-height: 1.4;
+  color: var(--dasa-color-text-strong);
+  font-weight: var(--dasa-font-weight-semibold);
+  line-height: var(--dasa-line-height-tight);
 }
+
+h1 { font-size: clamp(var(--dasa-font-size-2xl), 3vw, var(--dasa-font-size-4xl)); }
+h2 { font-size: clamp(var(--dasa-font-size-xl), 2vw, var(--dasa-font-size-2xl)); }
+h3 { font-size: var(--dasa-font-size-xl); }
+h4 { font-size: var(--dasa-font-size-lg); }
+h5 { font-size: var(--dasa-font-size-base); }
+h6 { font-size: var(--dasa-font-size-sm); }
 
 small,
 .dasa-text-muted {
   color: var(--dasa-color-text-muted);
+}
+
+.dasa-text-subtle {
+  color: var(--dasa-color-text-subtle);
+}
+
+.dasa-text-mono,
+.dasa-ltr {
+  font-family: var(--dasa-font-family-mono);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.dasa-text-numeric {
+  font-variant-numeric: tabular-nums;
 }

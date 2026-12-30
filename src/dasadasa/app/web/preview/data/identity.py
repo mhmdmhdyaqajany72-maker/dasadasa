@@ -1,4 +1,6 @@
 """Synthetic identity fixtures; credentials and secrets are never included."""
+
+
 def get_identity_preview() -> dict[str, object]:
     return {
         "display_name": "کاربر نمونه",

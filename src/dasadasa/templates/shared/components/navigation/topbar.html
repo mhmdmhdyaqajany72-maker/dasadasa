@@ -1,23 +1,37 @@
+{% from "shared/macros/icons.html" import icon %}
 <header class="dasa-topbar">
-    <div class="dasa-topbar__heading">
-        <button type="button" class="btn btn-outline-secondary btn-sm"
-                data-sidebar-toggle aria-controls="dasa-primary-sidebar"
-                aria-expanded="false" aria-label="باز کردن منوی اصلی">
-            منو
-        </button>
-        {% include "shared/components/navigation/breadcrumbs.html" %}
-        <h1 class="dasa-topbar__title">{{ ui.page_title | default("فضای کاری") }}</h1>
+  <div class="dasa-topbar__heading">
+    <button type="button" class="dasa-icon-button dasa-topbar__menu"
+            data-sidebar-toggle aria-controls="{{ ui.sidebar_id | default('dasa-primary-sidebar') }}"
+            aria-expanded="false" aria-label="باز کردن منوی اصلی">
+      {{ icon("menu") }}
+    </button>
+    <div class="dasa-topbar__titles">
+      {% include "shared/components/navigation/breadcrumbs.html" %}
+      <h1 class="dasa-topbar__title">{{ ui.page_title | default("فضای کاری") }}</h1>
     </div>
-    <div class="dasa-topbar__actions">
-        {% if ui.context_panel.visible | default(false) %}
-        <button type="button" class="btn btn-outline-secondary btn-sm"
-                data-context-panel-open aria-expanded="false"
-                aria-label="باز کردن پنل جانبی">اطلاعات جانبی</button>
-        {% endif %}
-        <button type="button" class="btn btn-outline-secondary btn-sm"
-                data-theme-toggle aria-label="تغییر تم روشن و تاریک">
-            تغییر تم
+  </div>
+  <div class="dasa-topbar__actions">
+    {% block topbar_actions %}
+      <button type="button" class="dasa-icon-button" data-theme-toggle
+              aria-label="تغییر به تم تاریک"
+              aria-pressed="{{ 'true' if ui.theme | default('light') == 'dark' else 'false' }}">
+        {{ icon("moon") }}
+      </button>
+      {% if ui.notification_url %}
+        <a class="dasa-icon-button dasa-topbar__notification-link" href="{{ ui.notification_url }}"
+           aria-label="اعلان‌ها{% if ui.notification_count %}، {{ ui.notification_count }} اعلان خوانده‌نشده{% endif %}">
+          {{ icon("bell") }}
+          {% if ui.notification_count %}<span class="dasa-topbar__notification-count">{{ ui.notification_count }}</span>{% endif %}
+        </a>
+      {% endif %}
+      {% if ui.context_panel.visible | default(false) %}
+        <button type="button" class="dasa-icon-button"
+                data-context-panel-open aria-controls="dasa-context-panel"
+                aria-expanded="false" aria-label="باز کردن پنل اطلاعات جانبی">
+          {{ icon("panel-left") }}
         </button>
-        {% block topbar_actions %}{% endblock %}
-    </div>
+      {% endif %}
+    {% endblock %}
+  </div>
 </header>

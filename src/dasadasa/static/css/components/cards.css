@@ -1,0 +1,77 @@
+.dasa-card {
+  min-width: 0;
+  border: var(--dasa-border-width) solid var(--dasa-color-border);
+  border-radius: var(--dasa-radius-lg);
+  background: var(--dasa-color-surface);
+  color: var(--dasa-color-text);
+  box-shadow: var(--dasa-shadow-xs);
+}
+
+.dasa-card--raised {
+  box-shadow: var(--dasa-shadow-sm);
+}
+
+.dasa-card__header,
+.dasa-card__body,
+.dasa-card__footer {
+  padding: var(--dasa-space-4);
+}
+
+.dasa-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--dasa-space-3);
+  border-block-end: var(--dasa-border-width) solid var(--dasa-color-border);
+}
+
+.dasa-card__title {
+  margin: 0;
+  font-size: var(--dasa-font-size-lg);
+}
+
+.dasa-card__description {
+  margin: var(--dasa-space-1) 0 0;
+  color: var(--dasa-color-text-muted);
+  font-size: var(--dasa-font-size-sm);
+}
+
+.dasa-card__body > :last-child {
+  margin-block-end: 0;
+}
+
+.dasa-card__footer {
+  border-block-start: var(--dasa-border-width) solid var(--dasa-color-border);
+  background: var(--dasa-color-surface-subtle);
+}
+
+.dasa-card--interactive {
+  transition:
+    border-color var(--dasa-motion-fast) var(--dasa-ease-standard),
+    box-shadow var(--dasa-motion-fast) var(--dasa-ease-standard),
+    transform var(--dasa-motion-fast) var(--dasa-ease-standard);
+}
+
+.dasa-card--interactive:hover {
+  transform: translateY(-1px);
+  border-color: var(--dasa-color-border-strong);
+  box-shadow: var(--dasa-shadow-md);
+}
+
+.dasa-card--interactive:focus-within {
+  border-color: var(--dasa-color-focus);
+  box-shadow: var(--dasa-shadow-focus);
+}
+
+.dasa-key-value {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--dasa-space-3);
+  padding-block: var(--dasa-space-2);
+  border-block-end: var(--dasa-border-width) solid var(--dasa-color-border);
+  font-size: var(--dasa-font-size-sm);
+}
+.dasa-key-value:last-child { border-block-end: 0; }
+.dasa-key-value > span { color: var(--dasa-color-text-muted); }
+.dasa-key-value > strong { color: var(--dasa-color-text-strong); }

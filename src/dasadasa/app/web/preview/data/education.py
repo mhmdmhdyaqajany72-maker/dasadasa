@@ -1,4 +1,6 @@
 """Synthetic course and lesson fixtures for UI development."""
+
+
 def get_courses_preview() -> list[dict[str, object]]:
     return [
         {

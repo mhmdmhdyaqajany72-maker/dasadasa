@@ -1,0 +1,10 @@
+{% from "shared/macros/overlays.html" import modal %}
+{% macro render_modal(modal_id, title, body_text="", description="", size="md", primary_label="", secondary_label="بستن") -%}
+{% call(slot) modal(modal_id, title, description, size) %}
+  {% if slot == "body" %}<p>{{ body_text }}</p>{% endif %}
+  {% if slot == "footer" %}
+    <button type="button" class="dasa-btn dasa-btn--secondary" data-bs-dismiss="modal">{{ secondary_label }}</button>
+    {% if primary_label %}<button type="button" class="dasa-btn dasa-btn--primary" data-bs-dismiss="modal">{{ primary_label }}</button>{% endif %}
+  {% endif %}
+{% endcall %}
+{%- endmacro %}

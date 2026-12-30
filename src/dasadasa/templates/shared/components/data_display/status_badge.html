@@ -1,10 +1,15 @@
+{% from "shared/macros/status.html" import badge %}
 {% set variants = {
-    "draft": "secondary",
-    "pending": "warning",
-    "in_progress": "info",
-    "approved": "success",
-    "rejected": "danger",
-    "completed": "success",
-    "cancelled": "secondary"
+  "draft": "neutral",
+  "pending": "warning",
+  "awaiting_review": "warning",
+  "in_progress": "info",
+  "approved": "success",
+  "rejected": "danger",
+  "completed": "success",
+  "cancelled": "neutral",
+  "published": "success",
+  "locked": "neutral",
+  "failed": "danger"
 } %}
-<span class="badge text-bg-{{ variants.get(status, 'secondary') }}">{{ label }}</span>
+{{ badge(label, variants.get(status, "neutral"), size | default("md"), dot | default(false)) }}

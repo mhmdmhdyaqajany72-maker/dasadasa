@@ -1,0 +1,6 @@
+{% macro render_tooltip(label, text, placement="top", variant="ghost") -%}
+<button type="button" class="dasa-btn{% if variant == 'outline' %} dasa-btn--outline{% elif variant == 'primary' %} dasa-btn--primary{% else %} dasa-btn--ghost{% endif %}"
+        data-bs-toggle="tooltip" data-bs-placement="{{ placement }}" title="{{ text }}">
+  {{ label }}
+</button>
+{%- endmacro %}

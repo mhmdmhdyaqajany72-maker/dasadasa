@@ -1,0 +1,4 @@
+{% from "shared/macros/patterns.html" import accordion_item %}
+{% call accordion_item(item_id, title, expanded | default(false)) %}
+  {% block accordion_content %}{% endblock %}
+{% endcall %}

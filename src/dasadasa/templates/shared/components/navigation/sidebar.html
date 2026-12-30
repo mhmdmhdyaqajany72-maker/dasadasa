@@ -1,28 +1,54 @@
-{% set sidebar_id = "dasa-primary-sidebar" %}
-<aside id="{{ sidebar_id }}" class="dasa-sidebar" data-sidebar aria-label="ناوبری اصلی">
+{% from "shared/macros/icons.html" import icon %}
+{% from "shared/macros/status.html" import badge %}
+{% set sidebar_id = ui.sidebar_id | default("dasa-primary-sidebar") %}
+<aside id="{{ sidebar_id }}" class="dasa-sidebar" data-sidebar aria-label="{{ ui.sidebar_label | default('ناوبری اصلی') }}">
+  <div class="dasa-sidebar__brand-row">
     {% include "shared/components/navigation/brand.html" %}
-    <nav class="dasa-sidebar__navigation">
-        {% for group in ui.sidebar_groups | default([], true) %}
-            <section class="dasa-sidebar__group" aria-label="{{ group.label }}">
-                {% if group.label %}
-                    <h2 class="dasa-sidebar__group-title">{{ group.label }}</h2>
-                {% endif %}
-                <ul class="dasa-sidebar__list">
-                    {% for item in group.items | default([], true) %}
-                        <li>
-                            <a class="dasa-sidebar__item{% if item.active %} dasa-sidebar__item--active{% endif %}"
-                               href="{{ item.url }}"
-                               {% if item.active %}aria-current="page"{% endif %}>
-                                {% if item.icon %}<span class="dasa-sidebar__icon" aria-hidden="true" data-icon="{{ item.icon }}"></span>{% endif %}
-                                <span>{{ item.label }}</span>
-                                {% if item.count is defined and item.count is not none %}
-                                    <span class="dasa-sidebar__count">{{ item.count }}</span>
-                                {% endif %}
-                            </a>
-                        </li>
+    <button type="button" class="dasa-icon-button dasa-sidebar__close"
+            data-sidebar-close aria-label="بستن منوی اصلی">
+      {{ icon("close") }}
+    </button>
+  </div>
+  <nav class="dasa-sidebar__navigation" aria-label="بخش‌های سامانه">
+    {% for group in ui.sidebar_groups | default([], true) %}
+      <section class="dasa-sidebar__group" aria-label="{{ group.label }}">
+        {% if group.label %}<h2 class="dasa-sidebar__group-title">{{ group.label }}</h2>{% endif %}
+        <ul class="dasa-sidebar__list">
+          {% for item in group["items"] | default([], true) %}
+            <li class="dasa-sidebar__list-item">
+              {% if item.children is defined and item.children %}
+                <details class="dasa-sidebar__details" {% if item.active %}open{% endif %}>
+                  <summary class="dasa-sidebar__item">
+                    {% if item.icon %}{{ icon(item.icon) }}{% endif %}
+                    <span class="dasa-sidebar__item-label">{{ item.label }}</span>
+                    {% if item.count is defined and item.count is not none %}{{ badge(item.count, "info", "sm") }}{% endif %}
+                    {{ icon("chevron-down", "sm") }}
+                  </summary>
+                  <ul class="dasa-sidebar__sublist">
+                    {% for child in item.children %}
+                      <li>
+                        <a class="dasa-sidebar__subitem{% if child.active %} is-active{% endif %}"
+                           href="{{ child.url }}" {% if child.active %}aria-current="page"{% endif %}>
+                          {{ child.label }}
+                        </a>
+                      </li>
                     {% endfor %}
-                </ul>
-            </section>
-        {% endfor %}
-    </nav>
+                  </ul>
+                </details>
+              {% else %}
+                <a class="dasa-sidebar__item{% if item.active %} dasa-sidebar__item--active{% endif %}"
+                   href="{{ item.url }}" {% if item.active %}aria-current="page"{% endif %}>
+                  {% if item.icon %}{{ icon(item.icon) }}{% endif %}
+                  <span class="dasa-sidebar__item-label">{{ item.label }}</span>
+                  {% if item.count is defined and item.count is not none %}{{ badge(item.count, "info", "sm") }}{% endif %}
+                </a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  </nav>
 </aside>
+<button class="dasa-drawer-backdrop" type="button" data-sidebar-backdrop
+        aria-label="بستن منوی اصلی" tabindex="-1" hidden></button>

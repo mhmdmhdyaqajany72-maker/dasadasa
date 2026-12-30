@@ -1,7 +1,19 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   min-width: 320px;
   background: var(--dasa-color-page);
+  color-scheme: light;
   scroll-behavior: smooth;
+  accent-color: var(--dasa-color-primary);
+}
+
+html[data-bs-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
@@ -12,18 +24,51 @@ body {
   font-family: var(--dasa-font-family);
   font-size: var(--dasa-font-size-base);
   line-height: var(--dasa-line-height-body);
+  text-rendering: optimizeLegibility;
 }
 
 a {
-  color: var(--dasa-color-focus);
+  color: var(--dasa-color-link);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--dasa-color-link-hover);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
 }
 
 img,
 video {
-  max-width: 100%;
+  height: auto;
 }
 
-:focus-visible {
-  outline: 3px solid var(--dasa-color-focus);
-  outline-offset: 2px;
+::selection {
+  background: var(--dasa-color-selection);
+}
+
+[hidden] {
+  display: none !important;
 }

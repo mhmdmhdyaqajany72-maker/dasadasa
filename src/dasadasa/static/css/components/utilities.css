@@ -1,0 +1,55 @@
+.dasa-surface {
+  border: var(--dasa-border-width) solid var(--dasa-color-border);
+  border-radius: var(--dasa-radius-lg);
+  background: var(--dasa-color-surface);
+}
+
+.dasa-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dasa-space-3);
+}
+
+.dasa-inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dasa-space-2);
+}
+
+.dasa-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  clip-path: inset(50%) !important;
+}
+
+.dasa-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dasa-min-w-0 { min-width: 0; }
+.dasa-w-full { width: 100%; }
+.dasa-text-end { text-align: end; }
+.dasa-text-start { text-align: start; }
+
+.dasa-section-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--dasa-space-3);
+  color: var(--dasa-color-text-muted);
+  font-size: var(--dasa-font-size-xs);
+}
+
+.dasa-section-divider::before,
+.dasa-section-divider::after {
+  height: 1px;
+  flex: 1;
+  background: var(--dasa-color-border);
+  content: "";
+}

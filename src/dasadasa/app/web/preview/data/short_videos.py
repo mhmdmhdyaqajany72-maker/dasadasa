@@ -1,4 +1,6 @@
 """Synthetic short-video metadata for public UI previews."""
+
+
 def get_short_videos_preview() -> list[dict[str, str]]:
     return [
         {

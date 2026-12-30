@@ -1,0 +1,48 @@
+.dasa-tabs {
+  min-width: 0;
+}
+
+.dasa-tabs .nav-tabs {
+  gap: var(--dasa-space-1);
+  border-block-end-color: var(--dasa-color-border);
+}
+
+.dasa-tabs .nav-link {
+  border-color: transparent;
+  border-start-start-radius: var(--dasa-radius-md);
+  border-start-end-radius: var(--dasa-radius-md);
+  color: var(--dasa-color-text-muted);
+  font-size: var(--dasa-font-size-sm);
+}
+
+.dasa-tabs .nav-link:hover {
+  border-color: var(--dasa-color-border) var(--dasa-color-border) transparent;
+  color: var(--dasa-color-text);
+}
+
+.dasa-tabs .nav-link.active,
+.dasa-tabs .nav-link[aria-selected="true"] {
+  border-color: var(--dasa-color-border) var(--dasa-color-border) var(--dasa-color-surface);
+  background: var(--dasa-color-surface);
+  color: var(--dasa-color-primary);
+  font-weight: var(--dasa-font-weight-semibold);
+}
+
+.dasa-tabs__panes {
+  padding-block-start: var(--dasa-space-4);
+}
+
+.dasa-tabs--pills .nav-tabs {
+  gap: var(--dasa-space-2);
+  border: 0;
+}
+
+.dasa-tabs--pills .nav-link,
+.dasa-tabs--pills .nav-link.active {
+  border: 0;
+  border-radius: var(--dasa-radius-md);
+}
+
+.dasa-tabs--pills .nav-link.active {
+  background: var(--dasa-color-selection);
+}

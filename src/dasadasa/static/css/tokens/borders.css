@@ -1,6 +1,16 @@
 :root {
+  --dasa-border-width: 1px;
+  --dasa-border-width-strong: 2px;
+
+  --dasa-radius-xs: 0.25rem;
   --dasa-radius-sm: 0.375rem;
   --dasa-radius-md: 0.625rem;
   --dasa-radius-lg: 1rem;
-  --dasa-border-width: 1px;
+  --dasa-radius-xl: 1.25rem;
+  --dasa-radius-2xl: 1.5rem;
+  --dasa-radius-pill: 999px;
+
+  --dasa-control-height-sm: 2rem;
+  --dasa-control-height-md: 2.5rem;
+  --dasa-control-height-lg: 3rem;
 }

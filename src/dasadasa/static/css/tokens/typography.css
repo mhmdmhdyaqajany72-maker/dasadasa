@@ -1,8 +1,25 @@
 :root {
-  --dasa-font-family: "Vazirmatn", Tahoma, sans-serif;
+  --dasa-font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  --dasa-font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --dasa-font-size-xs: 0.75rem;
+  --dasa-font-size-sm: 0.875rem;
   --dasa-font-size-base: 1rem;
-  --dasa-line-height-body: 1.7;
+  --dasa-font-size-lg: 1.125rem;
+  --dasa-font-size-xl: 1.25rem;
+  --dasa-font-size-2xl: 1.5rem;
+  --dasa-font-size-3xl: 1.75rem;
+  --dasa-font-size-4xl: 2rem;
+  --dasa-font-size-5xl: 2.5rem;
+
+  --dasa-line-height-tight: 1.35;
+  --dasa-line-height-normal: 1.5;
+  --dasa-line-height-body: 1.75;
+
   --dasa-font-weight-normal: 400;
   --dasa-font-weight-medium: 500;
+  --dasa-font-weight-semibold: 600;
   --dasa-font-weight-bold: 700;
+
+  --dasa-letter-spacing-tight: -0.02em;
 }

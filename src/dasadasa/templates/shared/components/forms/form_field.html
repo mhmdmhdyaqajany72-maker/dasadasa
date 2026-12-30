@@ -1,0 +1,6 @@
+{% from "shared/macros/forms.html" import form_field %}
+{% macro render_form_field(field_id, label="", required=false, optional=false, help_text="", error="", class_name="") -%}
+{% call form_field(field_id, label, required, optional, help_text, error, class_name) %}
+  {{ caller() }}
+{% endcall %}
+{%- endmacro %}

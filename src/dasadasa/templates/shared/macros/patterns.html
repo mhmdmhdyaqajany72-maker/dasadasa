@@ -1,0 +1,16 @@
+{% macro accordion_item(item_id, title, expanded=false) -%}
+<details class="dasa-accordion__item" id="{{ item_id }}" {% if expanded %}open{% endif %}>
+  <summary class="dasa-accordion__summary">
+    <span>{{ title }}</span><span class="dasa-accordion__indicator" aria-hidden="true">⌄</span>
+  </summary>
+  <div class="dasa-accordion__content">{{ caller() }}</div>
+</details>
+{%- endmacro %}
+
+{% macro section_heading(title, description="", eyebrow="") -%}
+<header class="dasa-section-heading">
+  {% if eyebrow %}<p class="dasa-eyebrow">{{ eyebrow }}</p>{% endif %}
+  <h2>{{ title }}</h2>
+  {% if description %}<p>{{ description }}</p>{% endif %}
+</header>
+{%- endmacro %}

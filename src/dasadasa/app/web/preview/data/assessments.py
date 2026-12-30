@@ -1,4 +1,6 @@
 """Synthetic assessment fixtures for interface prototyping."""
+
+
 def get_assessments_preview() -> list[dict[str, object]]:
     return [
         {

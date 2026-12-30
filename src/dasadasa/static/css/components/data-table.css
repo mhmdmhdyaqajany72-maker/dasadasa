@@ -1,0 +1,117 @@
+.dasa-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--dasa-border-width) solid var(--dasa-color-border);
+  border-radius: var(--dasa-radius-lg);
+  background: var(--dasa-color-surface);
+  overscroll-behavior-inline: contain;
+}
+
+.dasa-table {
+  width: 100%;
+  min-width: 38rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--dasa-color-text);
+  font-size: var(--dasa-font-size-sm);
+  text-align: start;
+}
+
+.dasa-table caption {
+  padding: var(--dasa-space-3) var(--dasa-space-4);
+  color: var(--dasa-color-text-muted);
+  font-size: var(--dasa-font-size-xs);
+  text-align: start;
+  caption-side: top;
+}
+
+.dasa-table th,
+.dasa-table td {
+  border-block-end: var(--dasa-border-width) solid var(--dasa-color-border);
+  padding: var(--dasa-space-3) var(--dasa-space-4);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.dasa-table thead th {
+  background: var(--dasa-color-surface-subtle);
+  color: var(--dasa-color-text-muted);
+  font-size: var(--dasa-font-size-xs);
+  font-weight: var(--dasa-font-weight-semibold);
+  white-space: nowrap;
+}
+
+.dasa-table tbody tr:last-child > * { border-block-end: 0; }
+
+.dasa-table--striped tbody tr:nth-child(even) > * {
+  background: var(--dasa-color-surface-subtle);
+}
+
+.dasa-table--compact th,
+.dasa-table--compact td {
+  padding-block: var(--dasa-space-2);
+}
+
+.dasa-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dasa-space-1);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dasa-table__row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dasa-space-1);
+}
+
+.dasa-table__empty {
+  padding: var(--dasa-space-8) !important;
+  color: var(--dasa-color-text-muted);
+  text-align: center !important;
+}
+
+.dasa-table__selection {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.dasa-pagination {
+  display: flex;
+  justify-content: flex-start;
+  overflow-x: auto;
+}
+
+.dasa-pagination .pagination {
+  flex-wrap: wrap;
+  gap: var(--dasa-space-1);
+  margin: 0;
+}
+
+.dasa-pagination .page-link {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  display: inline-grid;
+  place-items: center;
+  border-color: var(--dasa-color-border);
+  border-radius: var(--dasa-radius-sm) !important;
+  background: var(--dasa-color-surface);
+  color: var(--dasa-color-text);
+  font-size: var(--dasa-font-size-sm);
+}
+
+.dasa-pagination .page-item.active .page-link {
+  border-color: var(--dasa-color-primary);
+  background: var(--dasa-color-primary);
+  color: var(--dasa-color-primary-contrast);
+}
+
+.dasa-pagination .page-item.disabled .page-link {
+  background: var(--dasa-color-field-disabled);
+  color: var(--dasa-color-text-disabled);
+}

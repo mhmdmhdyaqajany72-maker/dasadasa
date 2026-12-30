@@ -1,0 +1,2 @@
+{% from "shared/macros/buttons.html" import link_button %}
+{{ link_button(label, href | default("#"), variant | default("primary"), size | default("md"), icon_name | default(""), disabled | default(false), extra_class | default("")) }}
