@@ -1,0 +1,2 @@
+.dasa-content-link-list{display:grid;gap:var(--dasa-space-2)}
+.dasa-content-link-item{display:flex;align-items:center;gap:var(--dasa-space-2);padding:var(--dasa-space-2) 0}

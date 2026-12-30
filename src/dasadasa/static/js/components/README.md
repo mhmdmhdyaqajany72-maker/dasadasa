@@ -1,3 +1,3 @@
 # JavaScript Components
 
-رفتار مشترک کامپوننت‌ها مانند Sidebar، Context Panel، Modal، Toast، File Upload و Filter در این مسیر قرار می‌گیرد. برای Modal، Offcanvas، Dropdown و Collapse از Bootstrap استفاده کنید و فقط هماهنگی اختصاصی را بنویسید.
+رفتار اجزای تعاملی مشترک مانند Sidebar، Context Panel، Toast، Modal، Dropdown، Data Table، Filter و File Upload در این پوشه قرار می‌گیرد. Component باید با data attribute مشخص، قابل راه‌اندازی مستقل و قابل استفاده با Keyboard باشد. رفتارهای Bootstrap دوباره پیاده‌سازی نشوند.

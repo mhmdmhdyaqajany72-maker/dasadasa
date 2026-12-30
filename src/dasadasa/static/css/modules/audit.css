@@ -1,0 +1,3 @@
+.dasa-audit-timeline{display:grid;gap:var(--dasa-space-3)}
+.dasa-audit-record{display:grid;gap:var(--dasa-space-1);padding:var(--dasa-space-3);border-inline-start:2px solid var(--dasa-color-border)}
+.dasa-audit-record__meta{color:var(--dasa-color-text-muted);font-size:.875rem}
