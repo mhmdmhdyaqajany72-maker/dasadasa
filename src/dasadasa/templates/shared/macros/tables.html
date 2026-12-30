@@ -1,0 +1,31 @@
+{% macro data_table(id, caption="", responsive=true, density="comfortable", striped=false) -%}
+{% if responsive %}<div class="table-responsive dasa-table-wrapper">{% endif %}
+<table id="{{ id }}" class="dasa-table{% if density == 'compact' %} dasa-table--compact{% endif %}{% if striped %} dasa-table--striped{% endif %}">
+  {% if caption %}<caption>{{ caption }}</caption>{% endif %}
+  <thead><tr>{{ caller("head") }}</tr></thead>
+  <tbody>{{ caller("body") }}</tbody>
+</table>
+{% if responsive %}</div>{% endif %}
+{%- endmacro %}
+
+{% macro pagination(pages, previous_url="", next_url="", label="صفحه‌بندی") -%}
+{% if pages %}
+<nav class="dasa-pagination" aria-label="{{ label }}">
+  <ul class="pagination">
+    <li class="page-item{% if not previous_url %} disabled{% endif %}">
+      {% if previous_url %}<a class="page-link" href="{{ previous_url }}" aria-label="صفحه قبلی">قبلی</a>{% else %}<span class="page-link" aria-disabled="true">قبلی</span>{% endif %}
+    </li>
+    {% for page in pages %}
+      <li class="page-item{% if page.current %} active{% endif %}{% if page.disabled %} disabled{% endif %}">
+        {% if page.current %}<span class="page-link" aria-current="page">{{ page.label }}</span>
+        {% elif page.url %}<a class="page-link" href="{{ page.url }}">{{ page.label }}</a>
+        {% else %}<span class="page-link">{{ page.label }}</span>{% endif %}
+      </li>
+    {% endfor %}
+    <li class="page-item{% if not next_url %} disabled{% endif %}">
+      {% if next_url %}<a class="page-link" href="{{ next_url }}" aria-label="صفحه بعدی">بعدی</a>{% else %}<span class="page-link" aria-disabled="true">بعدی</span>{% endif %}
+    </li>
+  </ul>
+</nav>
+{% endif %}
+{%- endmacro %}

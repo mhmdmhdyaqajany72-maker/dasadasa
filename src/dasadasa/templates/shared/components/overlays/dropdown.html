@@ -1,0 +1,4 @@
+{% from "shared/macros/overlays.html" import dropdown %}
+{% call dropdown(menu_id, label, icon_name | default(""), variant | default("secondary"), align | default("end"), size | default("md")) %}
+  {% block dropdown_items %}{% endblock %}
+{% endcall %}

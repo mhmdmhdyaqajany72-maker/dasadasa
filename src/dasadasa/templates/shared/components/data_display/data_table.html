@@ -1,0 +1,5 @@
+{% from "shared/macros/tables.html" import data_table %}
+{% call(slot) data_table(table_id | default("dasa-data-table"), caption | default(""), responsive | default(true), density | default("comfortable"), striped | default(false)) %}
+  {% if slot == "head" %}{% block table_head %}{% endblock %}{% endif %}
+  {% if slot == "body" %}{% block table_body %}{% endblock %}{% endif %}
+{% endcall %}

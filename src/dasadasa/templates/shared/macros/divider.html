@@ -1,0 +1,9 @@
+{% macro divider(label="", vertical=false) -%}
+{% if vertical %}
+  <span class="dasa-divider dasa-divider--vertical" role="separator" aria-orientation="vertical"></span>
+{% elif label %}
+  <div class="dasa-section-divider" role="separator"><span>{{ label }}</span></div>
+{% else %}
+  <hr class="dasa-divider" role="separator">
+{% endif %}
+{%- endmacro %}

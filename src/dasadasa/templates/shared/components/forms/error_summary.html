@@ -1,0 +1,2 @@
+{% from "shared/macros/forms.html" import error_summary %}
+{{ error_summary(title | default("لطفاً خطاهای زیر را اصلاح کنید"), errors | default([]), id | default("dasa-form-errors")) }}

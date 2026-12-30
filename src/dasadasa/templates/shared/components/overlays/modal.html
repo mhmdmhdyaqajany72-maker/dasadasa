@@ -1,0 +1,5 @@
+{% from "shared/macros/overlays.html" import modal %}
+{% call(slot) modal(modal_id, title, description | default(""), size | default("md"), close_label | default("بستن"), labelled_by | default("")) %}
+  {% if slot == "body" %}{% block modal_body %}{% endblock %}{% endif %}
+  {% if slot == "footer" %}{% block modal_footer %}{% endblock %}{% endif %}
+{% endcall %}
