@@ -1,3 +1,4 @@
+{% from "shared/macros/icons.html" import icon %}
 {% macro _field_ids(field_id, help_text, error) -%}
 {% set ids = [] %}
 {% if help_text %}{% set _ = ids.append(field_id ~ "-help") %}{% endif %}

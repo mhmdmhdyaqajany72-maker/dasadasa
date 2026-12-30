@@ -12,9 +12,13 @@
     {% for item in items %}
       {% if item.divider | default(false) %}
         <div class="dropdown-divider" role="separator"></div>
+      {% elif item.disabled | default(false) %}
+        <span class="dropdown-item" aria-disabled="true">
+          {% if item.icon %}{{ icon(item.icon, "sm") }}{% endif %}{{ item.label }}
+        </span>
       {% elif item.href %}
         <a class="dropdown-item{% if item.danger | default(false) %} dropdown-item--danger{% endif %}"
-           href="{{ item.href }}"{% if item.disabled | default(false) %} aria-disabled="true" tabindex="-1"{% endif %}>
+           href="{{ item.href }}">
           {% if item.icon %}{{ icon(item.icon, "sm") }}{% endif %}{{ item.label }}
         </a>
       {% else %}

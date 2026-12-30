@@ -23,8 +23,10 @@
 </article>
 {%- endmacro %}
 {% macro progress(value, label="", show_value=true, variant="primary", max=100) -%}
-{% set safe_max = max if max > 0 else 100 %}
-{% set safe_value = [0, value, safe_max] | sort | last %}
+{% set requested_max = max | float(100) %}
+{% set safe_max = requested_max if requested_max > 0 else 100 %}
+{% set numeric_value = value | float(0) %}
+{% set safe_value = [0, [numeric_value, safe_max] | min] | max %}
 <div class="dasa-progress{% if variant in ['success', 'warning', 'danger'] %} dasa-progress--{{ variant }}{% endif %}">
   {% if label or show_value %}<div class="dasa-progress__header">{% if label %}<span>{{ label }}</span>{% endif %}{% if show_value %}<span class="dasa-text-numeric">{{ ((safe_value / safe_max) * 100) | round | int }}٪</span>{% endif %}</div>{% endif %}
   <div class="dasa-progress__track" role="progressbar" aria-label="{{ label or 'میزان پیشرفت' }}" aria-valuemin="0" aria-valuemax="{{ safe_max }}" aria-valuenow="{{ safe_value }}"><div class="dasa-progress__bar" style="width: {{ ((safe_value / safe_max) * 100) | round(2) }}%"></div></div>

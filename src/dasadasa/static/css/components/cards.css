@@ -62,3 +62,16 @@
   border-color: var(--dasa-color-focus);
   box-shadow: var(--dasa-shadow-focus);
 }
+
+.dasa-key-value {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--dasa-space-3);
+  padding-block: var(--dasa-space-2);
+  border-block-end: var(--dasa-border-width) solid var(--dasa-color-border);
+  font-size: var(--dasa-font-size-sm);
+}
+.dasa-key-value:last-child { border-block-end: 0; }
+.dasa-key-value > span { color: var(--dasa-color-text-muted); }
+.dasa-key-value > strong { color: var(--dasa-color-text-strong); }
